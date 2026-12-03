@@ -1,9 +1,3 @@
-/*
-  Каталог Avelio: тёмное поле, как у витрины на главной (#101112),
-  главные фото — студийные снимки мини-приложения бота на подложке #3e3e3d.
-  Все плитки одной высоты: фото 4:3, название ровно в две строки,
-  размер и код — по одной строке.
-*/
 :root {
   color-scheme: only dark;
   --bg: #101112;
@@ -71,7 +65,6 @@ img { display: block; max-width: 100%; }
   padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px)) max(var(--gutter), env(safe-area-inset-right, 0px));
 }
 
-/* Шапка */
 .top {
   position: sticky;
   top: 0;
@@ -103,7 +96,6 @@ img { display: block; max-width: 100%; }
   text-decoration-color: var(--rule-strong);
 }
 
-/* Заголовок и поиск */
 .head {
   display: flex;
   align-items: baseline;
@@ -135,7 +127,6 @@ h1 {
 .search input::placeholder { color: #8b8883; }
 .search input:focus { outline: none; border-color: var(--text); }
 
-/* Разделы и типы: на телефоне лента вбок, на компьютере переносится */
 .chips {
   position: relative;
   display: flex;
@@ -176,7 +167,6 @@ h1 {
   .chip:hover { border-color: var(--text); }
 }
 
-/* Ширина, порядок, только с размерами */
 .controls {
   display: flex;
   flex-wrap: wrap;
@@ -254,7 +244,6 @@ h1 {
   cursor: pointer;
 }
 
-/* Сетка плиток */
 .grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -272,8 +261,6 @@ h1 {
   text-decoration: none;
   touch-action: manipulation;
 }
-/* Подпись одной высоты у всех: место под две строки названия, размер и код
-   идут сразу за названием, запас остаётся внизу плитки. */
 .tile-text { height: 90px; overflow: hidden; }
 .tile-name {
   display: -webkit-box;
@@ -304,7 +291,6 @@ h1 {
   .tile:hover .tile-name { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--rule-strong); }
 }
 
-/* Фото плитки — как в мини-приложении: 4:3, подложка #3e3e3d, широкие вписаны на цвет краёв */
 .thumb {
   position: relative;
   width: 100%;
@@ -377,7 +363,6 @@ h1 {
 }
 .more[hidden] { display: none; }
 
-/* Карточка товара — отдельный экран поверх списка; список под ней не двигается */
 .card-layer {
   position: fixed;
   inset: 0;
@@ -458,7 +443,6 @@ h1 {
 }
 .gallery-slide.is-loaded img { opacity: 1; }
 .gallery-slide::after {
-  /* Тонкая полоска загрузки, пропадает с фото */
   content: "";
   position: absolute;
   left: 20%;

@@ -1,8 +1,6 @@
-<!doctype html>
-<!-- Копия client-apartment-1/final/page, собирает tools/scratch/avelio/plan_copy.py -->
-<html lang="ru"><head><meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>Дизайн-план квартиры клиента · Avelio</title>
+<!doctype html><html lang="uk"><head><meta charset=utf8>
+<meta name="robots" content="noindex, nofollow"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Дизайн-план квартири клієнтки · Germa</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&display=swap");
@@ -20,7 +18,6 @@
     --selected-bg: rgb(64, 57, 46);
     --selected-ink: rgb(250, 247, 239);
     --focus: rgb(123, 88, 35);
-    /* Поверх фото в Рейках: фото в обеих темах одно, поэтому значения одинаковые. */
     --brass: rgb(190, 146, 74);
     --glint: rgb(255, 236, 196);
     --shade: rgb(38, 30, 18);
@@ -89,6 +86,19 @@ body {
     width: 100%;
     height: auto;
     object-fit: contain;
+}
+.mobile-note {
+    display: none;
+    min-width: 0;
+    max-width: 1000px;
+    padding: 12px 14px;
+    border: 1px solid var(--rule);
+    border-inline-start: 2px solid var(--gold);
+    border-radius: 5px;
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
 }
 .introduction { display: grid; gap: 22px; max-width: 1000px; }
 .introduction h1 {
@@ -182,6 +192,7 @@ body {
 .product-code { color: var(--muted); font-size: 12px; }
 .product-size { font-size: 13px; }
 @media (max-width: 900px) {
+    .mobile-note { display: block; }
     .plan-layout { grid-template-columns: minmax(0, 1fr); gap: 22px; }
     .plan-key { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; }
     .products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -209,7 +220,6 @@ body {
     gap: 14px;
     color: var(--ink);
     font-family: "Montserrat", "Arial", sans-serif;
-    /* Ряд комнат расположен вне .v3d-frame и использует ширину блока. */
     container-type: inline-size;
     min-width: 0;
 }
@@ -257,7 +267,6 @@ body {
     color: var(--selected-ink);
 }
 
-/* Внешний контейнер позволяет менять высоту самой сцены по её ширине. */
 .v3d-frame {
     container-type: inline-size;
     min-width: 0;
@@ -497,7 +506,6 @@ body {
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     line-height: 1;
-    /* Значок рисует сцена, стили задают его вид (pins.js). Кнопка проявляется только для клавиатуры. */
     opacity: 0;
 }
 
@@ -631,7 +639,6 @@ body {
     line-height: 1.5;
 }
 
-/* Три варианта — один ряд, четыре — 2 × 2, пять — 3 + 2 на всю ширину. */
 .v3d-variants {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -903,7 +910,6 @@ html.v3d-locked body {
         line-height: 15px;
     }
 
-    /* Любые 3–5 вариантов делят один ряд поровну. */
     .v3d-variants {
         display: flex;
         flex-wrap: nowrap;
@@ -943,7 +949,6 @@ html.v3d-locked body {
     }
 }
 
-/* Рейки: смена мебели на картинках комнат (swap.js). Вид перенесён из пробы swap/demo, принят 02.11. */
 @property --p { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
 
 .swap-figure { container: swapfig / inline-size; }
@@ -970,7 +975,6 @@ html.v3d-locked body {
 .swap-hit { position: absolute; inset: 0; z-index: 2; }
 .swap-scene[data-hot] .swap-hit { cursor: pointer; }
 
-/* Слои смены. В масках важна только непрозрачность, а не цвет. */
 .swap-fx { position: absolute; inset: 0; pointer-events: none; }
 .swap-masked {
     -webkit-mask-repeat: no-repeat;
@@ -1050,7 +1054,6 @@ html.v3d-locked body {
 }
 .swap-wait[hidden] { display: none; }
 
-/* Табличка у каждой вещи: латунная пластина на полу с барабаном, тот же поворот, что у реек. */
 .swap-plates { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
 .swap-plate {
     position: absolute;
@@ -1105,7 +1108,6 @@ html.v3d-locked body {
 .swap-ticks i { display: block; width: 3px; height: 13px; border-radius: 1px; background: var(--rule); transition: background 200ms ease; }
 .swap-ticks i[data-on] { background: var(--gold); }
 
-/* Варианты под картинкой: вещь на картинке остаётся видна. */
 .swap-panel { display: grid; gap: 6px; min-width: 0; }
 .swap-panel[hidden] { display: none; }
 .swap-panel-head {
@@ -1179,7 +1181,6 @@ html.v3d-locked body {
     white-space: nowrap;
 }
 
-/* Узко: таблички рядом под картинкой, на самой картинке им места нет. */
 @container swapfig (max-width: 599px) {
     .swap-plates { position: static; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .swap-plate { position: static; min-height: 44px; translate: none; box-shadow: none; }
@@ -1216,94 +1217,94 @@ html.v3d-locked body {
     .plan-send-actions a { flex: 1 1 100%; }
 }
 </style>
-</head><body>
 <main class="apartment" lang="ru">
-<header class="introduction"><h1>Дизайн-план квартиры клиента</h1><p>Такой план мы бесплатно делаем по чертежу. Мебель из нашего каталога расставлена по плану квартиры. На картинках комнат она обведена золотой линией и подписана, на общем виде отмечена номерами. Номера совпадают с планом и списком.</p><div class="toggle"><button type="button" data-mode="marked" aria-pressed="true">С подписями</button><button type="button" data-mode="clean" aria-pressed="false">Без подписей</button></div></header>
-<section class="block"><h2>Общий вид</h2><img src="img/iso.marked.jpg" alt="Общий вид" width="1600" height="1200" class="overview-image" data-marked="img/iso.marked.jpg" data-clean="img/iso.clean.jpg"></section>
+<p class="mobile-note">Щоб роздивитися все в деталях, краще відкрити сторінку з комп’ютера. На телефоні відкрийте її в Chrome або Safari й увімкніть «Версію для ПК» у меню браузера.</p>
+<header class="introduction"><h1>Дизайн-план квартири клієнтки</h1><p>Такий план ми безкоштовно робимо за кресленням. На зображеннях кімнат меблі Germa обведені золотою лінією й підписані, а номери на загальному вигляді збігаються з номерами в плані розстановки та списку речей. Для будь-якої речі можна переглянути варіанти заміни з нашого каталогу.</p><div class="toggle"><button type="button" data-mode="marked" aria-pressed="true">З підписами</button><button type="button" data-mode="clean" aria-pressed="false">Без підписів</button></div></header>
+<section class="block"><h2>Загальний вигляд</h2><img src="img/iso.marked.jpg" alt="Загальний вигляд" width="1600" height="1200" class="overview-image" data-marked="img/iso.marked.jpg" data-clean="img/iso.clean.jpg"></section>
 <section class="block v3d" data-state="idle" data-walls="low" data-view="outside">
-    <h2>Квартира в объёме</h2>
-    <p class="v3d-hint">Крутите квартиру снаружи или выберите комнату, чтобы осмотреться внутри. Нажмите на вещь или её номер, чтобы открыть варианты замены.</p>
-    <div class="v3d-rooms" role="group" aria-label="Выбор комнаты">
+    <h2>Квартира в об’ємі</h2>
+    <p class="v3d-hint">Обертайте квартиру ззовні або виберіть кімнату, щоб роздивитися всередині. Натисніть на річ або її номер, щоб відкрити варіанти заміни.</p>
+    <div class="v3d-rooms" role="group" aria-label="Вибір кімнати">
         <button type="button" data-act="outside" aria-pressed="true">Вся квартира</button>
-        <button type="button" data-room="living" aria-pressed="false">Гостиная</button>
-        <button type="button" data-room="dining" aria-pressed="false">Столовая и кухня</button>
+        <button type="button" data-room="living" aria-pressed="false">Вітальня</button>
+        <button type="button" data-room="dining" aria-pressed="false">Їдальня та кухня</button>
         <button type="button" data-room="bedroom" aria-pressed="false">Спальня</button>
-        <button type="button" data-room="room2" aria-pressed="false">Вторая комната</button>
-        <button type="button" data-room="hall" aria-pressed="false">Прихожая</button>
-        <button type="button" data-room="bath" aria-pressed="false">Ванная</button>
+        <button type="button" data-room="room2" aria-pressed="false">Друга кімната</button>
+        <button type="button" data-room="hall" aria-pressed="false">Передпокій</button>
+        <button type="button" data-room="bath" aria-pressed="false">Ванна кімната</button>
     </div>
     <div class="v3d-frame">
         <div class="v3d-stage">
-            <img src="img/iso.clean.jpg" alt="Общий вид квартиры" width="1600" height="1200" class="v3d-poster"><canvas></canvas>
+            <img src="img/iso.clean.jpg" alt="Загальний вигляд квартири" width="1600" height="1200" class="v3d-poster"><canvas></canvas>
             <div class="v3d-pins"></div>
-            <p class="v3d-status" role="status">Загружаем модель квартиры…</p>
-            <p class="v3d-look-hint">Проведите мышью или пальцем, чтобы осмотреться.</p>
+            <p class="v3d-status" role="status">Завантажуємо модель квартири…</p>
+            <p class="v3d-look-hint">Проведіть мишею або пальцем, щоб роздивитися.</p>
 
-            <div class="v3d-tools" role="group" aria-label="Управление видом квартиры">
-                <button type="button" class="v3d-exit" data-act="outside" aria-label="Выйти из комнаты к виду на всю квартиру" title="Выйти к виду на всю квартиру">
+            <div class="v3d-tools" role="group" aria-label="Керування виглядом квартири">
+                <button type="button" class="v3d-exit" data-act="outside" aria-label="Вийти з кімнати до вигляду на всю квартиру" title="Вийти до вигляду на всю квартиру">
                     <svg class="v3d-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
                         <path d="M20 12H4m6-6-6 6 6 6"/>
                     </svg>
-                    <span class="v3d-exit-label">Выйти</span>
+                    <span class="v3d-exit-label">Вийти</span>
                 </button>
                 <p class="v3d-here"></p>
 
-                <button type="button" data-act="home" aria-label="Вернуть исходный вид" title="Вернуть исходный вид">
+                <button type="button" data-act="home" aria-label="Повернути початковий вигляд" title="Повернути початковий вигляд">
                     <svg class="v3d-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
                         <path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/>
                     </svg>
-                    <span class="v3d-tool-label">Как было</span>
+                    <span class="v3d-tool-label">Як було</span>
                 </button>
 
-                <button type="button" data-act="top" aria-label="Посмотреть сверху" title="Посмотреть сверху">
+                <button type="button" data-act="top" aria-label="Подивитися згори" title="Подивитися згори">
                     <svg class="v3d-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
                         <rect x="4" y="4" width="16" height="16" rx="1"/>
                         <path d="M13 4v9h7M4 13h5M9 13v7"/>
                     </svg>
-                    <span class="v3d-tool-label">Сверху</span>
+                    <span class="v3d-tool-label">Згори</span>
                 </button>
 
-                <button type="button" data-act="in" aria-label="Приблизить" title="Приблизить">
+                <button type="button" data-act="in" aria-label="Наблизити" title="Наблизити">
                     <svg class="v3d-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
                         <path d="M5 12h14M12 5v14"/>
                     </svg>
                 </button>
 
-                <button type="button" data-act="out" aria-label="Отдалить" title="Отдалить">
+                <button type="button" data-act="out" aria-label="Віддалити" title="Віддалити">
                     <svg class="v3d-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
                         <path d="M5 12h14"/>
                     </svg>
                 </button>
 
-                <div class="v3d-walls" role="group" aria-label="Высота стен">
-                    <button type="button" data-walls-set="low" aria-pressed="true" aria-label="Низкие стены" title="Низкие стены">
+                <div class="v3d-walls" role="group" aria-label="Висота стін">
+                    <button type="button" data-walls-set="low" aria-pressed="true" aria-label="Низькі стіни" title="Низькі стіни">
                         <svg class="v3d-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
                             <path d="m4 13 8 4 8-4M4 13v4l8 4 8-4v-4M12 17v4"/>
                             <path d="M4 4v5M20 4v5" stroke-dasharray="1 3"/>
                         </svg>
-                        <span class="v3d-tool-label">Низкие</span>
+                        <span class="v3d-tool-label">Низькі</span>
                     </button>
 
-                    <button type="button" data-walls-set="full" aria-pressed="false" aria-label="Полные стены" title="Полные стены">
+                    <button type="button" data-walls-set="full" aria-pressed="false" aria-label="Повні стіни" title="Повні стіни">
                         <svg class="v3d-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
                             <path d="m4 4 8 4 8-4M4 4v13l8 4 8-4V4M12 8v13"/>
                         </svg>
-                        <span class="v3d-tool-label">Полные</span>
+                        <span class="v3d-tool-label">Повні</span>
                     </button>
                 </div>
 
-                <button type="button" data-act="full" aria-pressed="false" aria-label="Включить или выключить полный экран" title="Весь экран">
+                <button type="button" data-act="full" aria-pressed="false" aria-label="Увімкнути або вимкнути повний екран" title="Весь екран">
                     <svg class="v3d-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
                         <path d="M9 4H4v5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>
                     </svg>
-                    <span class="v3d-tool-label">Весь экран</span>
+                    <span class="v3d-tool-label">Весь екран</span>
                 </button>
             </div>
 
-            <aside class="v3d-card" aria-label="Вещь и варианты замены" hidden>
+            <aside class="v3d-card" aria-label="Річ і варіанти заміни" hidden>
                 <div class="v3d-card-heading">
-                    <p class="v3d-card-caption">Выберите вариант</p>
-                    <button type="button" class="v3d-close" data-act="close" aria-label="Закрыть карточку вещи" title="Закрыть карточку">
+                    <p class="v3d-card-caption">Виберіть варіант</p>
+                    <button type="button" class="v3d-close" data-act="close" aria-label="Закрити картку речі" title="Закрити картку">
                         <svg class="v3d-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
                             <path d="m6 6 12 12M18 6 6 18"/>
                         </svg>
@@ -1320,33 +1321,33 @@ html.v3d-locked body {
                     </div>
                 </div>
 
-                <div class="v3d-variants" role="group" aria-label="Варианты мебели"></div>
+                <div class="v3d-variants" role="group" aria-label="Варіанти меблів"></div>
             </aside>
         </div>
     </div>
 
     <div class="v3d-summary" hidden>
         <div class="v3d-summary-copy">
-            <p class="v3d-summary-label">Ваши замены</p>
+            <p class="v3d-summary-label">Ваші заміни</p>
             <p class="v3d-summary-text"></p>
         </div>
-        <button type="button" data-act="reset" aria-label="Отменить все замены мебели" title="Отменить все замены мебели">
+        <button type="button" data-act="reset" aria-label="Скасувати всі заміни меблів" title="Скасувати всі заміни меблів">
             <svg class="v3d-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
                 <path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/>
             </svg>
-            <span>Вернуть как было</span>
+            <span>Повернути як було</span>
         </button>
     </div>
 </section>
 
-<section class="block"><h2>План расстановки</h2><div class="plan-layout"><img src="img/plan_marked.jpg" alt="План расстановки" width="1600" height="951"><ul class="plan-key"><li><span class="number">1</span><span>Трёхместный диван</span></li><li><span class="number">2</span><span>Журнальный стол</span></li><li><span class="number">3</span><span>ТВ-тумба</span></li><li><span class="number">4</span><span>Обеденный стол</span></li><li><span class="number">5</span><span>Обеденный стул</span></li><li><span class="number">6</span><span>Кровать</span></li><li><span class="number">7</span><span>Прикроватная тумба</span></li><li><span class="number">8</span><span>Туалетный столик</span></li><li><span class="number">9</span><span>Кровать</span></li><li><span class="number">10</span><span>Стол</span></li><li><span class="number">11</span><span>Кресло к письменному столу</span></li><li><span class="number">12</span><span>Пуф</span></li><li><span class="number">13</span><span>Зеркало</span></li></ul></div><p class="note">Стены, полы, шторы, ковры и декор нарисованы для примера. Наша мебель только та, что отмечена.</p></section>
-<section class="block"><h2>Гостиная</h2><figure class="room-figure"><img src="img/living_sofa.marked.jpg" alt="Гостиная" width="1600" height="1067" data-marked="img/living_sofa.marked.jpg" data-clean="img/living_sofa.clean.jpg"><figcaption><ul class="room-key"><li><span class="number">1</span><span>Трёхместный диван</span></li><li><span class="number">2</span><span>Журнальный стол</span></li><li><span class="number">3</span><span>ТВ-тумба</span></li></ul></figcaption></figure><figure class="room-figure"><img src="img/living_tv.marked.jpg" alt="Гостиная" width="1600" height="1067" data-marked="img/living_tv.marked.jpg" data-clean="img/living_tv.clean.jpg"><figcaption><ul class="room-key"><li><span class="number">1</span><span>Трёхместный диван</span></li><li><span class="number">2</span><span>Журнальный стол</span></li><li><span class="number">3</span><span>ТВ-тумба</span></li></ul></figcaption></figure></section>
-<section class="block"><h2>Столовая и кухня</h2><figure class="room-figure"><img src="img/dining_kitchen.marked.jpg" alt="Столовая и кухня" width="1600" height="1067" data-marked="img/dining_kitchen.marked.jpg" data-clean="img/dining_kitchen.clean.jpg"><figcaption><ul class="room-key"><li><span class="number">4</span><span>Обеденный стол</span></li><li><span class="number">5</span><span>Обеденный стул</span></li></ul></figcaption></figure></section>
-<section class="block"><h2>Спальня</h2><figure class="room-figure"><img src="img/bedroom_bed.marked.jpg" alt="Спальня" width="1600" height="1067" data-marked="img/bedroom_bed.marked.jpg" data-clean="img/bedroom_bed.clean.jpg"><figcaption><ul class="room-key"><li><span class="number">6</span><span>Кровать</span></li><li><span class="number">7</span><span>Прикроватная тумба</span></li><li><span class="number">8</span><span>Туалетный столик</span></li></ul></figcaption></figure><figure class="room-figure"><img src="img/bedroom_vanity.marked.jpg" alt="Спальня" width="1600" height="1067" data-marked="img/bedroom_vanity.marked.jpg" data-clean="img/bedroom_vanity.clean.jpg"><figcaption><ul class="room-key"><li><span class="number">6</span><span>Кровать</span></li><li><span class="number">7</span><span>Прикроватная тумба</span></li><li><span class="number">8</span><span>Туалетный столик</span></li></ul></figcaption></figure></section>
-<section class="block"><h2>Вторая комната</h2><figure class="room-figure"><img src="img/room2_bed.marked.jpg" alt="Вторая комната" width="1600" height="1067" data-marked="img/room2_bed.marked.jpg" data-clean="img/room2_bed.clean.jpg"><figcaption><ul class="room-key"><li><span class="number">9</span><span>Кровать</span></li><li><span class="number">10</span><span>Стол</span></li><li><span class="number">11</span><span>Кресло к письменному столу</span></li></ul></figcaption></figure><figure class="room-figure"><img src="img/room2_desk.marked.jpg" alt="Вторая комната" width="1600" height="1067" data-marked="img/room2_desk.marked.jpg" data-clean="img/room2_desk.clean.jpg"><figcaption><ul class="room-key"><li><span class="number">9</span><span>Кровать</span></li><li><span class="number">10</span><span>Стол</span></li><li><span class="number">11</span><span>Кресло к письменному столу</span></li></ul></figcaption></figure></section>
-<section class="block"><h2>Прихожая</h2><figure class="room-figure"><img src="img/hall.marked.jpg" alt="Прихожая" width="1600" height="1067" data-marked="img/hall.marked.jpg" data-clean="img/hall.clean.jpg"><figcaption><ul class="room-key"><li><span class="number">12</span><span>Пуф</span></li><li><span class="number">13</span><span>Зеркало</span></li></ul></figcaption></figure></section>
-<section class="block"><h2>Ванная</h2><figure class="room-figure"><img src="img/bath.clean.jpg" alt="Ванная" width="1600" height="1067"></figure></section>
-<section class="block"><h2>Список мебели</h2><div class="catalog-stack"><section class="catalog-group"><h3>Гостиная</h3><div class="products"><article class="product"><img src="img/item-1.jpg" alt="Трёхместный диван" width="700" height="483" class="product-photo"><h4><span class="number">1</span><span>Трёхместный диван</span></h4><p class="product-code">PL-028</p><p class="product-size">218 × 90 × 78 см</p></article><article class="product"><img src="img/item-2.jpg" alt="Журнальный стол" width="460" height="379" class="product-photo"><h4><span class="number">2</span><span>Журнальный стол</span></h4><p class="product-code">PL-304</p><p class="product-size">100 × 100 × 40 см</p></article><article class="product"><img src="img/item-3.jpg" alt="ТВ-тумба" width="460" height="142" class="product-photo"><h4><span class="number">3</span><span>ТВ-тумба</span></h4><p class="product-code">PL-389</p><p class="product-size">200 × 45 × 52 см</p></article></div></section><section class="catalog-group"><h3>Столовая</h3><div class="products"><article class="product"><img src="img/item-4.jpg" alt="Обеденный стол" width="638" height="700" class="product-photo"><h4><span class="number">4</span><span>Обеденный стол</span></h4><p class="product-code">PD-066</p><p class="product-size">160 × 90 × 75 см</p></article><article class="product"><img src="img/item-5.jpg" alt="Обеденный стул" width="360" height="460" class="product-photo"><h4><span class="number">5</span><span>Обеденный стул</span></h4><p class="product-code">PD-105</p><p class="product-size">57 × 60 × 83 см</p></article></div></section><section class="catalog-group"><h3>Спальня</h3><div class="products"><article class="product"><img src="img/item-6.jpg" alt="Кровать" width="700" height="682" class="product-photo"><h4><span class="number">6</span><span>Кровать</span></h4><p class="product-code">PB-103</p><p class="product-size">200 × 220 × 140 см</p></article><article class="product"><img src="img/item-7.jpg" alt="Прикроватная тумба" width="460" height="449" class="product-photo"><h4><span class="number">7</span><span>Прикроватная тумба</span></h4><p class="product-code">PB-216</p><p class="product-size">55 × 45 × 55 см</p></article><article class="product"><img src="img/item-8.jpg" alt="Туалетный столик" width="386" height="460" class="product-photo"><h4><span class="number">8</span><span>Туалетный столик</span></h4><p class="product-code">PB-160</p><p class="product-size">130 × 50 × 75 см</p></article></div></section><section class="catalog-group"><h3>Вторая комната</h3><div class="products"><article class="product"><img src="img/item-9.jpg" alt="Кровать" width="700" height="587" class="product-photo"><h4><span class="number">9</span><span>Кровать</span></h4><p class="product-code">PB-080</p><p class="product-size">126 × 211 × 112 см</p></article><article class="product"><img src="img/item-10.jpg" alt="Стол" width="460" height="280" class="product-photo"><h4><span class="number">10</span><span>Стол</span></h4><p class="product-code">PB-154</p><p class="product-size">120 × 45 × 76 см</p></article><article class="product"><img src="img/item-11.jpg" alt="Кресло к письменному столу" width="252" height="460" class="product-photo"><h4><span class="number">11</span><span>Кресло к письменному столу</span></h4><p class="product-code">PB-317</p><p class="product-size">размер уточняется</p></article></div></section><section class="catalog-group"><h3>Прихожая</h3><div class="products"><article class="product"><img src="img/item-12.jpg" alt="Пуф" width="460" height="439" class="product-photo"><h4><span class="number">12</span><span>Пуф</span></h4><p class="product-code">PL-234</p><p class="product-size">50 × 50 × 45 см</p></article><article class="product"><img src="img/item-13.jpg" alt="Зеркало" width="330" height="322" class="product-photo"><h4><span class="number">13</span><span>Зеркало</span></h4><p class="product-code">PB-180</p><p class="product-size">86 × 42 × 32 см</p></article></div></section></div></section><section class="block plan-send" id="plan-send" aria-labelledby="plan-send-title"><h2 id="plan-send-title">Хотите так же у&nbsp;себя?</h2><p>Пришлите фото комнаты или чертёж. Бесплатно покажем, как наша мебель встанет у&nbsp;вас.</p><div class="plan-send-actions"><a href="../index.html#send" data-kind="photo">Прислать фото комнаты</a><a href="../index.html#send" data-kind="plan">Прислать чертёж</a></div></section></main>
+<section class="block"><h2>План розстановки</h2><div class="plan-layout"><img src="img/plan_marked.jpg" alt="План розстановки" width="1600" height="951"><ul class="plan-key"><li><span class="number">1</span><span>Тримісний диван</span></li><li><span class="number">2</span><span>Журнальний стіл</span></li><li><span class="number">3</span><span>ТВ-тумба</span></li><li><span class="number">4</span><span>Обідній стіл</span></li><li><span class="number">5</span><span>Обідній стілець</span></li><li><span class="number">6</span><span>Ліжко</span></li><li><span class="number">7</span><span>Приліжкова тумба</span></li><li><span class="number">8</span><span>Туалетний столик</span></li><li><span class="number">9</span><span>Ліжко</span></li><li><span class="number">10</span><span>Стіл</span></li><li><span class="number">11</span><span>Крісло до письмового столу</span></li><li><span class="number">12</span><span>Пуф</span></li><li><span class="number">13</span><span>Дзеркало</span></li></ul></div><p class="note">Стіни, підлога, штори, килими й декор намальовані для прикладу. Наші меблі — лише ті, що позначені.</p></section>
+<section class="block"><h2>Вітальня</h2><figure class="room-figure"><img src="img/living_sofa.marked.jpg" alt="Вітальня" width="1600" height="1067" data-marked="img/living_sofa.marked.jpg" data-clean="img/living_sofa.clean.jpg"><figcaption><ul class="room-key"><li><span class="number">1</span><span>Тримісний диван</span></li><li><span class="number">2</span><span>Журнальний стіл</span></li><li><span class="number">3</span><span>ТВ-тумба</span></li></ul></figcaption></figure><figure class="room-figure"><img src="img/living_tv.marked.jpg" alt="Вітальня" width="1600" height="1067" data-marked="img/living_tv.marked.jpg" data-clean="img/living_tv.clean.jpg"><figcaption><ul class="room-key"><li><span class="number">1</span><span>Тримісний диван</span></li><li><span class="number">2</span><span>Журнальний стіл</span></li><li><span class="number">3</span><span>ТВ-тумба</span></li></ul></figcaption></figure></section>
+<section class="block"><h2>Їдальня та кухня</h2><figure class="room-figure"><img src="img/dining_kitchen.marked.jpg" alt="Їдальня та кухня" width="1600" height="1067" data-marked="img/dining_kitchen.marked.jpg" data-clean="img/dining_kitchen.clean.jpg"><figcaption><ul class="room-key"><li><span class="number">4</span><span>Обідній стіл</span></li><li><span class="number">5</span><span>Обідній стілець</span></li></ul></figcaption></figure></section>
+<section class="block"><h2>Спальня</h2><figure class="room-figure"><img src="img/bedroom_bed.marked.jpg" alt="Спальня" width="1600" height="1067" data-marked="img/bedroom_bed.marked.jpg" data-clean="img/bedroom_bed.clean.jpg"><figcaption><ul class="room-key"><li><span class="number">6</span><span>Ліжко</span></li><li><span class="number">7</span><span>Приліжкова тумба</span></li><li><span class="number">8</span><span>Туалетний столик</span></li></ul></figcaption></figure><figure class="room-figure"><img src="img/bedroom_vanity.marked.jpg" alt="Спальня" width="1600" height="1067" data-marked="img/bedroom_vanity.marked.jpg" data-clean="img/bedroom_vanity.clean.jpg"><figcaption><ul class="room-key"><li><span class="number">6</span><span>Ліжко</span></li><li><span class="number">7</span><span>Приліжкова тумба</span></li><li><span class="number">8</span><span>Туалетний столик</span></li></ul></figcaption></figure></section>
+<section class="block"><h2>Друга кімната</h2><figure class="room-figure"><img src="img/room2_bed.marked.jpg" alt="Друга кімната" width="1600" height="1067" data-marked="img/room2_bed.marked.jpg" data-clean="img/room2_bed.clean.jpg"><figcaption><ul class="room-key"><li><span class="number">9</span><span>Ліжко</span></li><li><span class="number">10</span><span>Стіл</span></li><li><span class="number">11</span><span>Крісло до письмового столу</span></li></ul></figcaption></figure><figure class="room-figure"><img src="img/room2_desk.marked.jpg" alt="Друга кімната" width="1600" height="1067" data-marked="img/room2_desk.marked.jpg" data-clean="img/room2_desk.clean.jpg"><figcaption><ul class="room-key"><li><span class="number">9</span><span>Ліжко</span></li><li><span class="number">10</span><span>Стіл</span></li><li><span class="number">11</span><span>Крісло до письмового столу</span></li></ul></figcaption></figure></section>
+<section class="block"><h2>Передпокій</h2><figure class="room-figure"><img src="img/hall.marked.jpg" alt="Передпокій" width="1600" height="1067" data-marked="img/hall.marked.jpg" data-clean="img/hall.clean.jpg"><figcaption><ul class="room-key"><li><span class="number">12</span><span>Пуф</span></li><li><span class="number">13</span><span>Дзеркало</span></li></ul></figcaption></figure></section>
+<section class="block"><h2>Ванна кімната</h2><figure class="room-figure"><img src="img/bath.clean.jpg" alt="Ванна кімната" width="1600" height="1067"></figure></section>
+<section class="block"><h2>Список меблів</h2><div class="catalog-stack"><section class="catalog-group"><h3>Вітальня</h3><div class="products"><article class="product"><img src="img/item-1.jpg" alt="Тримісний диван" width="700" height="483" class="product-photo"><h4><span class="number">1</span><span>Тримісний диван</span></h4><p class="product-code">PL-028</p><p class="product-size">218 × 90 × 78 см</p></article><article class="product"><img src="img/item-2.jpg" alt="Журнальний стіл" width="460" height="379" class="product-photo"><h4><span class="number">2</span><span>Журнальний стіл</span></h4><p class="product-code">PL-304</p><p class="product-size">100 × 100 × 40 см</p></article><article class="product"><img src="img/item-3.jpg" alt="ТВ-тумба" width="460" height="142" class="product-photo"><h4><span class="number">3</span><span>ТВ-тумба</span></h4><p class="product-code">PL-389</p><p class="product-size">200 × 45 × 52 см</p></article></div></section><section class="catalog-group"><h3>Їдальня</h3><div class="products"><article class="product"><img src="img/item-4.jpg" alt="Обідній стіл" width="638" height="700" class="product-photo"><h4><span class="number">4</span><span>Обідній стіл</span></h4><p class="product-code">PD-066</p><p class="product-size">160 × 90 × 75 см</p></article><article class="product"><img src="img/item-5.jpg" alt="Обідній стілець" width="360" height="460" class="product-photo"><h4><span class="number">5</span><span>Обідній стілець</span></h4><p class="product-code">PD-105</p><p class="product-size">57 × 60 × 83 см</p></article></div></section><section class="catalog-group"><h3>Спальня</h3><div class="products"><article class="product"><img src="img/item-6.jpg" alt="Ліжко" width="700" height="682" class="product-photo"><h4><span class="number">6</span><span>Ліжко</span></h4><p class="product-code">PB-103</p><p class="product-size">200 × 220 × 140 см</p></article><article class="product"><img src="img/item-7.jpg" alt="Приліжкова тумба" width="460" height="449" class="product-photo"><h4><span class="number">7</span><span>Приліжкова тумба</span></h4><p class="product-code">PB-216</p><p class="product-size">55 × 45 × 55 см</p></article><article class="product"><img src="img/item-8.jpg" alt="Туалетний столик" width="386" height="460" class="product-photo"><h4><span class="number">8</span><span>Туалетний столик</span></h4><p class="product-code">PB-160</p><p class="product-size">130 × 50 × 75 см</p></article></div></section><section class="catalog-group"><h3>Друга кімната</h3><div class="products"><article class="product"><img src="img/item-9.jpg" alt="Ліжко" width="700" height="587" class="product-photo"><h4><span class="number">9</span><span>Ліжко</span></h4><p class="product-code">PB-080</p><p class="product-size">126 × 211 × 112 см</p></article><article class="product"><img src="img/item-10.jpg" alt="Стіл" width="460" height="280" class="product-photo"><h4><span class="number">10</span><span>Стіл</span></h4><p class="product-code">PB-154</p><p class="product-size">120 × 45 × 76 см</p></article><article class="product"><img src="img/item-11.jpg" alt="Крісло до письмового столу" width="252" height="460" class="product-photo"><h4><span class="number">11</span><span>Крісло до письмового столу</span></h4><p class="product-code">PB-317</p><p class="product-size">розмір уточнюється</p></article></div></section><section class="catalog-group"><h3>Передпокій</h3><div class="products"><article class="product"><img src="img/item-12.jpg" alt="Пуф" width="460" height="439" class="product-photo"><h4><span class="number">12</span><span>Пуф</span></h4><p class="product-code">PL-234</p><p class="product-size">50 × 50 × 45 см</p></article><article class="product"><img src="img/item-13.jpg" alt="Дзеркало" width="330" height="322" class="product-photo"><h4><span class="number">13</span><span>Дзеркало</span></h4><p class="product-code">PB-180</p><p class="product-size">86 × 42 × 32 см</p></article></div></section></div></section><section class="block plan-send" id="plan-send" aria-labelledby="plan-send-title"><h2 id="plan-send-title">Хочете так само у&nbsp;себе?</h2><p>Надішліть фото кімнати або креслення. Безкоштовно покажемо, який вигляд матимуть наші меблі у&nbsp;вас.</p><div class="plan-send-actions"><a href="../index.html#send" data-kind="photo">Надіслати фото кімнати</a><a href="../index.html#send" data-kind="plan">Надіслати креслення</a></div></section></main>
 <script>
 (() => {
     const root = document.querySelector(".apartment");
@@ -1357,12 +1358,18 @@ html.v3d-locked body {
         const fail = () => {
             box.dataset.state = "failed";
             box.querySelector(".v3d-status").textContent =
-                "Объёмная модель не открылась на этом устройстве. "
-                + "Всё то же видно на картинках ниже.";
+                "Об’ємна модель не відкрилася на цьому пристрої. "
+                + "Усе те саме видно на зображеннях нижче.";
         };
+        const load = (attempt = 0) =>
+            import(attempt ? `./viewer3d.js?retry=${attempt}` : "./viewer3d.js").catch((error) => {
+                if (attempt >= 2) throw error;
+                return new Promise((done) => setTimeout(done, 1000 * (attempt + 1)))
+                    .then(() => load(attempt + 1));
+            });
         const run = () => {
             box.dataset.state = "loading";
-            import("./viewer3d.js").then((module) => module.start(box)).catch(fail);
+            load().then((module) => module.start(box)).catch(fail);
         };
         const watcher = new IntersectionObserver((entries) => {
             if (!entries.some((entry) => entry.isIntersecting)) return;
@@ -1378,7 +1385,6 @@ html.v3d-locked body {
     function setMode(mode) {
         root.dataset.mode = mode;
         for (const image of images) {
-            // Под сменённой мебелью (swap.js) картинка всегда без подписей.
             const source = mode === "marked" && !image.hasAttribute("data-swapped") ? image.dataset.marked : image.dataset.clean;
             if (image.getAttribute("src") !== source) {
                 image.setAttribute("src", source);
@@ -1398,25 +1404,26 @@ html.v3d-locked body {
 })();
 </script>
 <script src="swap.js" defer></script>
+
 <script>
 (() => {
     "use strict";
     const send = document.getElementById("plan-send");
     if (new URLSearchParams(location.search).has("embed")) {
         send.hidden = true;
-        parent.postMessage({ type: "avelio-plan-ready" }, "*");
+        parent.postMessage({ type: "germa-plan-ready" }, "*");
         return;
     }
     let fromPage = false;
     try {
-        fromPage = sessionStorage.getItem("avelio-plan-from") === "1";
+        fromPage = sessionStorage.getItem("germa-plan-from") === "1";
     } catch (error) {}
     send.addEventListener("click", (event) => {
         const link = event.target.closest("a[data-kind]");
         if (!link) return;
         try {
-            sessionStorage.setItem("avelio-send", link.dataset.kind);
-            sessionStorage.removeItem("avelio-plan-from");
+            sessionStorage.setItem("germa-send", link.dataset.kind);
+            sessionStorage.removeItem("germa-plan-from");
         } catch (error) {}
         if (fromPage) {
             event.preventDefault();

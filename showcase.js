@@ -134,8 +134,6 @@
     return node;
   }
 
-  // Два кадра дают браузеру возможность подготовить видимый слой до подлёта.
-  // Таймер не оставляет ожидание зависшим в фоновой вкладке.
   function frame() {
     return new Promise(resolve => {
       let requestId = 0;
@@ -193,7 +191,7 @@
     let idleScheduled = false;
     let idleWorking = false;
     let firstReady = false;
-    let sceneDone = false; // сцена основателей отпустила очередь (afterScene) — до этого автолистание не качает
+    let sceneDone = false;
     let stageWidth = 450;
     const pointers = new Set();
     const loading = new Map();
@@ -238,19 +236,13 @@
       return button;
     });
 
-    /*
-     * Декодируется тот же img, который будет показан.
-     * Источники уже обрезаны снаружи: без canvas, копий и промежуточных URL.
-     */
     function load(index, priority = "low") {
       if (loading.has(index)) return loading.get(index);
 
       const record = slides[index];
-      // Пока фото в пути, на месте вещи тонкое кольцо (showcase.css, .is-loading).
       record.visual.classList.add("is-loading");
       const promise = (async () => {
         try {
-          // Фото, к которому листают сейчас, сеть отдаёт раньше фоновых.
           if ("fetchPriority" in record.image) record.image.fetchPriority = priority;
           record.image.src = imagePath(ITEMS[index]);
           await record.image.decode();
@@ -265,7 +257,6 @@
           record.image.hidden = false;
           record.missing.hidden = true;
           record.visual.classList.remove("is-loading");
-          // Фото пришло на уже показанную вещь — проявляется, а не мигает.
           if (
             !record.slide.hidden &&
             !reduced.matches &&
@@ -290,7 +281,6 @@
       return promise;
     }
 
-    // Сначала ближайшие соседи текущей вещи, затем остальные по кругу.
     function preloadOrder() {
       const order = [];
       for (let distance = 1; distance < ITEMS.length; distance++) {
@@ -301,11 +291,6 @@
       return order;
     }
 
-    /*
-     * До трёх фоновых загрузок с decode за раз: рядом с экраном и не в фоне.
-     * Переходы подгрузку не останавливают — иначе при листании подряд
-     * дальние фото не успевают прийти (фаза 45).
-     */
     function scheduleIdle() {
       if (
         !firstReady ||
@@ -344,10 +329,6 @@
       }
     }
 
-    /*
-     * Измерения полосы точек отделены от записи текста двумя кадрами.
-     * В самом начале подлёта измерений раскладки нет.
-     */
     async function revealMark(index) {
       const version = ++markVersion;
       await painted();
@@ -366,7 +347,6 @@
       if (scroll !== viewLeft) marksBox.scrollLeft = scroll;
     }
 
-    // Управление показывает запрос, а не окончание анимации подписи.
     function select(index) {
       counter.textContent = `${number(index + 1)} / ${number(ITEMS.length)}`;
       marks.forEach((button, at) => {
@@ -480,11 +460,6 @@
       nextAuto = Date.now() + AUTO_DELAY;
     }
 
-    /*
-     * Инвалидация предшествует finish/cancel: продолжения старых await уже
-     * не могут записать состояние. Подготовленный, но ещё не летящий слой
-     * убирается без изменения current.
-     */
     function interrupt() {
       if (!busy) return;
 
@@ -497,13 +472,11 @@
             animation.finish();
           }
         });
-        // В том числе случай перехвата до замены уходящих строк.
         paint(previous.target);
         commit(previous.target);
         resetTrack();
       } else {
         clearMotion(current);
-        // Смещение незавершённого свайпа сохраняется для snapBack в run().
       }
 
       transition = null;
@@ -512,7 +485,6 @@
     }
 
     async function changeCopy(index, dir, id) {
-      // Старые строки уходят вслед за вещью; управление остаётся неподвижным.
       const outgoing = Array.from(copy.children, node => motion(node, [
         { opacity: 1, transform: "translate3d(0, 0, 0)" },
         { opacity: 0, transform: `translate3d(${-dir * 12}px, 0, 0)` }
@@ -522,7 +494,6 @@
       if (id !== runId) return;
       paint(index);
 
-      // Лёгкая лесенка на входе, но общее окончание движения у всех строк.
       const incoming = Array.from(copy.children, (node, at) => {
         const delay = at * 40;
         return motion(node, [
@@ -531,7 +502,6 @@
         ], { duration: 900 - delay, delay, easing: EASE });
       });
 
-      // Завершённые анимации очищаются вместе с мебелью в run().
       await Promise.all(incoming.map(finished));
       if (id !== runId) return;
     }
@@ -540,8 +510,6 @@
       const old = slides[from];
       const next = slides[to];
 
-      // 100% ширины сцены полностью выносит за край даже новую широкую коробку.
-      // Проценты относятся к сцене; чтение её размеров здесь не требуется.
       const outgoing = motion(old.visual, [
         { opacity: 1, transform: `translate3d(${offset}px, 0, 0)` },
         { opacity: 0, transform: `translate3d(${-dir * 100}%, 0, 0)` }
@@ -560,7 +528,6 @@
 
       if (wanted === current) {
         if (trackOffset !== 0 && !(drag && !drag.locked)) {
-          // Выбор вернулся к текущей вещи до подлёта — возвращаем ленту.
           snapBack(trackOffset);
         }
         armAuto();
@@ -578,9 +545,6 @@
       armAuto();
 
       try {
-        // Переход не ждёт фото цели: вещь подлетает с кольцом загрузки,
-        // фото проявится после decode (load). Иначе на медленной сети лента
-        // стоит, а следующий свайп потом перескакивает через вещь (фаза 45).
         load(target, "high");
         load(from);
 
@@ -621,7 +585,6 @@
 
         commit(target);
       } finally {
-        // Старый переход не освобождает busy и не трогает новый трек.
         if (id === runId) {
           transition = null;
           busy = false;
@@ -658,10 +621,6 @@
       );
     }
 
-    /*
-     * Таймер появляется только после успешного decode текущей и следующей вещи.
-     * Версия отменяет устаревшее ожидание после жеста, фокуса или нового выбора.
-     */
     function armAuto() {
       clearTimeout(autoTimer);
       const version = ++autoVersion;
@@ -714,7 +673,7 @@
 
     put.addEventListener("click", () => {
       const item = ITEMS[picked];
-      document.dispatchEvent(new CustomEvent("avelio-pick", {
+      document.dispatchEvent(new CustomEvent("germa-pick", {
         detail: {
           name: item.name,
           code: item.code,
@@ -756,7 +715,6 @@
       });
     });
 
-    // Захват указателя — только после определения горизонтального жеста.
     stage.addEventListener("pointerdown", event => {
       if (!event.isPrimary || event.button !== 0 || drag) return;
       interrupt();
@@ -831,7 +789,6 @@
       if (advance) {
         step(gesture.dx < 0 ? 1 : -1);
       } else if (!busy && wanted !== current) {
-        // Короткий/отменённый жест не теряет ранее запрошенную загрузку.
         void run();
       }
       interact();
@@ -880,7 +837,6 @@
         nearby = entries[0].isIntersecting;
         scheduleIdle();
       }, { rootMargin: "400px 0px", threshold: 0 });
-      // Пока сцена основателей не готова, страница короче и витрина кажется близкой — ждём её.
       afterScene(() => preloadObserver.observe(root));
     }
 
@@ -906,11 +862,9 @@
     paint(0);
     select(0);
 
-    // Первые две начинают загрузку и decode сразу после сцены основателей, независимо от положения блока.
     afterScene(() => {
       sceneDone = true;
       void load(0).then(() => {
-        // Медленный сосед не блокирует фоновую подготовку остальных вещей.
         firstReady = true;
         if (!busy && current === 0) nextAuto = Date.now() + AUTO_DELAY;
         armAuto();
@@ -920,9 +874,8 @@
     });
   }
 
-  // Сцена основателей грузится первой: index.html, window.avelioAfterScene.
   function afterScene(run) {
-    if (typeof window.avelioAfterScene === "function") window.avelioAfterScene(run);
+    if (typeof window.germaAfterScene === "function") window.germaAfterScene(run);
     else run();
   }
 

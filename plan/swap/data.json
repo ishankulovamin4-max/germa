@@ -1,27 +1,356 @@
 {
- "_": "Рейки на картинках комнат: слоты, варианты, слои по глубине, таблички. Собирает swap/layers/page_data.py build.",
  "slots": {
   "sofa": {
-   "next": "Следующий диван",
-   "pick": "Выберите диван",
+   "next": "Наступний диван",
+   "pick": "Виберіть диван",
    "options": [
     {
      "code": "PL-028",
-     "name": "Трёхместный диван",
+     "name": "Тримісний диван",
      "size": "218 × 90 × 78 см",
      "photo": "swap/photo/PL-028.jpg"
     },
     {
+     "code": "PL-035",
+     "name": "Тримісний диван",
+     "size": "238 × 102 × 90 см",
+     "photo": "swap/photo/PL-035.jpg"
+    },
+    {
+     "code": "PL-004",
+     "name": "Двомісний диван",
+     "size": "227 × 103 × 74 см",
+     "photo": "swap/photo/PL-004.jpg"
+    },
+    {
      "code": "PL-045",
-     "name": "Трёхместный диван",
+     "name": "Тримісний диван",
      "size": "242 × 102 × 76 см",
      "photo": "swap/photo/PL-045.jpg"
     },
     {
      "code": "PL-022",
-     "name": "Трёхместный диван",
+     "name": "Тримісний диван",
      "size": "220 × 85 × 69 см",
      "photo": "swap/photo/PL-022.jpg"
+    }
+   ]
+  },
+  "coffee": {
+   "next": "Наступний стіл",
+   "pick": "Виберіть журнальний стіл",
+   "options": [
+    {
+     "code": "PL-304",
+     "name": "Журнальний стіл",
+     "size": "100 × 100 × 40 см",
+     "photo": "swap/photo/PL-304.jpg"
+    },
+    {
+     "code": "PL-293",
+     "name": "Журнальний стіл",
+     "size": "100 × 100 × 30; 45 × 45 × 35 см",
+     "photo": "swap/photo/PL-293.jpg"
+    },
+    {
+     "code": "PL-299",
+     "name": "Журнальний стіл",
+     "size": "100 × 100 × 40 см",
+     "photo": "swap/photo/PL-299.jpg"
+    },
+    {
+     "code": "PL-291",
+     "name": "Журнальний стіл",
+     "size": "90 × 90 × 45 см",
+     "photo": "swap/photo/PL-291.jpg"
+    }
+   ]
+  },
+  "tv": {
+   "next": "Наступна тумба",
+   "pick": "Виберіть ТВ-тумбу",
+   "options": [
+    {
+     "code": "PL-389",
+     "name": "ТВ-тумба",
+     "size": "200 × 45 × 52 см",
+     "photo": "swap/photo/PL-389.jpg"
+    },
+    {
+     "code": "PL-387",
+     "name": "ТВ-тумба",
+     "size": "200 × 45 × 52 см",
+     "photo": "swap/photo/PL-387.jpg"
+    },
+    {
+     "code": "PL-390",
+     "name": "ТВ-тумба",
+     "size": "200 × 45 × 52 см",
+     "photo": "swap/photo/PL-390.jpg"
+    },
+    {
+     "code": "PL-383",
+     "name": "ТВ-тумба",
+     "size": "200 × 45 × 59 см",
+     "photo": "swap/photo/PL-383.jpg"
+    }
+   ]
+  },
+  "dining": {
+   "next": "Наступний стіл",
+   "pick": "Виберіть обідній стіл",
+   "options": [
+    {
+     "code": "PD-066",
+     "name": "Обідній стіл",
+     "size": "160 × 90 × 75 см",
+     "photo": "swap/photo/PD-066.jpg"
+    },
+    {
+     "code": "PD-020",
+     "name": "Обідній стіл",
+     "size": "160 × 80 × 76 см",
+     "photo": "swap/photo/PD-020.jpg"
+    },
+    {
+     "code": "PD-029",
+     "name": "Обідній стіл",
+     "size": "150 × 90 × 76 см",
+     "photo": "swap/photo/PD-029.jpg"
+    }
+   ]
+  },
+  "chair": {
+   "next": "Наступні стільці",
+   "pick": "Виберіть стільці",
+   "options": [
+    {
+     "code": "PD-105",
+     "name": "Обідній стілець",
+     "size": "57 × 60 × 83 см",
+     "photo": "swap/photo/PD-105.jpg"
+    },
+    {
+     "code": "PD-076",
+     "name": "Обідній стілець",
+     "size": "60 × 60 × 83 см",
+     "photo": "swap/photo/PD-076.jpg"
+    },
+    {
+     "code": "PD-081",
+     "name": "Обідній стілець",
+     "size": "62 × 56 × 76 см",
+     "photo": "swap/photo/PD-081.jpg"
+    },
+    {
+     "code": "PD-071",
+     "name": "Обідній стілець",
+     "size": "60 × 63 × 83 см",
+     "photo": "swap/photo/PD-071.jpg"
+    }
+   ]
+  },
+  "bed": {
+   "next": "Наступне ліжко",
+   "pick": "Виберіть ліжко",
+   "options": [
+    {
+     "code": "PB-103",
+     "name": "Ліжко",
+     "size": "200 × 220 × 140 см",
+     "photo": "swap/photo/PB-103.jpg"
+    },
+    {
+     "code": "PB-044",
+     "name": "Ліжко",
+     "size": "195 × 213 × 136 см",
+     "photo": "swap/photo/PB-044.jpg"
+    },
+    {
+     "code": "PB-047",
+     "name": "Ліжко",
+     "size": "195 × 220 × 165 см",
+     "photo": "swap/photo/PB-047.jpg"
+    },
+    {
+     "code": "PB-102",
+     "name": "Ліжко",
+     "size": "200 × 220 × 140 см",
+     "photo": "swap/photo/PB-102.jpg"
+    },
+    {
+     "code": "PB-098",
+     "name": "Ліжко",
+     "size": "205 × 215 × 140 см",
+     "photo": "swap/photo/PB-098.jpg"
+    }
+   ]
+  },
+  "night": {
+   "next": "Наступні тумби",
+   "pick": "Виберіть тумби",
+   "options": [
+    {
+     "code": "PB-216",
+     "name": "Приліжкова тумба",
+     "size": "55 × 45 × 55 см",
+     "photo": "swap/photo/PB-216.jpg"
+    },
+    {
+     "code": "PB-237",
+     "name": "Приліжкова тумба",
+     "size": "55 × 45 × 55 см",
+     "photo": "swap/photo/PB-237.jpg"
+    },
+    {
+     "code": "PB-220",
+     "name": "Приліжкова тумба",
+     "size": "55 × 45 × 50 см",
+     "photo": "swap/photo/PB-220.jpg"
+    }
+   ]
+  },
+  "vanity": {
+   "next": "Наступний столик",
+   "pick": "Виберіть туалетний столик",
+   "options": [
+    {
+     "code": "PB-160",
+     "name": "Туалетний столик",
+     "size": "130 × 50 × 75 см",
+     "photo": "swap/photo/PB-160.jpg"
+    },
+    {
+     "code": "PB-158",
+     "name": "Туалетний столик",
+     "size": "120 × 45 × 75 см",
+     "photo": "swap/photo/PB-158.jpg"
+    },
+    {
+     "code": "PB-174",
+     "name": "Туалетний столик",
+     "size": "120 × 47 × 78 см",
+     "photo": "swap/photo/PB-174.jpg"
+    }
+   ]
+  },
+  "single": {
+   "next": "Наступне ліжко",
+   "pick": "Виберіть ліжко",
+   "options": [
+    {
+     "code": "PB-080",
+     "name": "Ліжко",
+     "size": "126 × 211 × 112 см",
+     "photo": "swap/photo/PB-080.jpg"
+    },
+    {
+     "code": "PB-015",
+     "name": "Ліжко",
+     "size": "162 × 213 × 120 см",
+     "photo": "swap/photo/PB-015.jpg"
+    },
+    {
+     "code": "PB-149",
+     "name": "Ліжко",
+     "size": "140 × 211 × 109 см",
+     "photo": "swap/photo/PB-149.jpg"
+    }
+   ]
+  },
+  "desk": {
+   "next": "Наступний стіл",
+   "pick": "Виберіть стіл",
+   "options": [
+    {
+     "code": "PB-154",
+     "name": "Стіл",
+     "size": "120 × 45 × 76 см",
+     "photo": "swap/photo/PB-154.jpg"
+    },
+    {
+     "code": "PB-152",
+     "name": "Письмовий стіл",
+     "size": "120 × 60 см",
+     "photo": "swap/photo/PB-152.jpg"
+    },
+    {
+     "code": "PB-172",
+     "name": "Стіл",
+     "size": "120 × 43 × 76 см",
+     "photo": "swap/photo/PB-172.jpg"
+    }
+   ]
+  },
+  "deskchair": {
+   "next": "Наступне крісло",
+   "pick": "Виберіть крісло",
+   "options": [
+    {
+     "code": "PB-317",
+     "name": "Крісло до письмового столу",
+     "size": "розмір уточнюється",
+     "photo": "swap/photo/PB-317.jpg"
+    },
+    {
+     "code": "PL-450",
+     "name": "Крісло до письмового столу",
+     "size": "76 × 73 × 122 см",
+     "photo": "swap/photo/PL-450.jpg"
+    },
+    {
+     "code": "PB-315",
+     "name": "Крісло до письмового столу",
+     "size": "84 × 95 × 130 см",
+     "photo": "swap/photo/PB-315.jpg"
+    }
+   ]
+  },
+  "pouf": {
+   "next": "Наступний пуф",
+   "pick": "Виберіть пуф",
+   "options": [
+    {
+     "code": "PL-234",
+     "name": "Пуф",
+     "size": "50 × 50 × 45 см",
+     "photo": "swap/photo/PL-234.jpg"
+    },
+    {
+     "code": "PL-256",
+     "name": "Пуф",
+     "size": "45 × 45 × 50 см",
+     "photo": "swap/photo/PL-256.jpg"
+    },
+    {
+     "code": "PL-255",
+     "name": "Пуф",
+     "size": "45 × 45 × 50 см",
+     "photo": "swap/photo/PL-255.jpg"
+    }
+   ]
+  },
+  "mirror": {
+   "next": "Наступне дзеркало",
+   "pick": "Виберіть дзеркало",
+   "options": [
+    {
+     "code": "PB-180",
+     "name": "Дзеркало",
+     "size": "86 × 42 × 32 см",
+     "photo": "swap/photo/PB-180.jpg"
+    },
+    {
+     "code": "PB-182",
+     "name": "Дзеркало",
+     "size": "80 × 80 см",
+     "photo": "swap/photo/PB-182.jpg"
+    },
+    {
+     "code": "PB-181",
+     "name": "Дзеркало для макіяжу",
+     "size": "розмір уточнюється",
+     "photo": "swap/photo/PB-181.jpg"
     }
    ]
   }
@@ -33,14 +362,42 @@
      "id": "sofa",
      "slot": "sofa",
      "box": [
-      0.32227,
-      0.41992,
-      0.74154,
-      0.77637
+      0.30469,
+      0.42676,
+      0.80469,
+      0.8252
+     ]
+    },
+    {
+     "id": "coffee",
+     "slot": "coffee",
+     "box": [
+      0.19857,
+      0.54199,
+      0.56771,
+      0.92285
+     ]
+    },
+    {
+     "id": "tv",
+     "slot": "tv",
+     "box": [
+      0,
+      0.54102,
+      0.23893,
+      1
      ]
     }
    ],
    "plates": {
+    "tv": [
+     0.095,
+     0.916
+    ],
+    "coffee": [
+     0.3625,
+     0.8285
+    ],
     "sofa": [
      0.5488,
      0.7611
@@ -48,7 +405,334 @@
    },
    "groups": [
     [
+     "sofa",
+     "coffee"
+    ],
+    [
+     "tv"
+    ]
+   ]
+  },
+  "living_tv": {
+   "layers": [
+    {
+     "id": "tv",
+     "slot": "tv",
+     "box": [
+      0.23438,
+      0.48633,
+      0.66406,
+      0.87891
+     ]
+    },
+    {
+     "id": "coffee",
+     "slot": "coffee",
+     "box": [
+      0.52409,
+      0.62988,
+      1,
+      1
+     ]
+    }
+   ],
+   "plates": {
+    "coffee": [
+     0.8075,
+     0.916
+    ],
+    "tv": [
+     0.4463,
+     0.8135
+    ]
+   },
+   "groups": [
+    [
+     "coffee"
+    ],
+    [
+     "tv"
+    ]
+   ]
+  },
+  "hall": {
+   "layers": [
+    {
+     "id": "sofa",
+     "slot": "sofa",
+     "box": [
+      0.65625,
+      0.41797,
+      0.85612,
+      0.70898
+     ]
+    },
+    {
+     "id": "chair",
+     "slot": "chair",
+     "box": [
+      0.87956,
+      0.46094,
+      1,
+      0.91113
+     ]
+    },
+    {
+     "id": "mirror",
+     "slot": "mirror",
+     "box": [
+      0.41992,
+      0.1123,
+      0.64779,
+      0.60059
+     ]
+    },
+    {
+     "id": "pouf",
+     "slot": "pouf",
+     "box": [
+      0.37435,
+      0.62598,
+      0.65495,
+      1
+     ]
+    }
+   ],
+   "plates": {
+    "pouf": [
+     0.667,
+     0.7711
+    ],
+    "mirror": [
+     0.692,
+     0.3086
+    ],
+    "chair": [
+     0.8663,
+     0.8734
+    ],
+    "sofa": [
+     0.73,
+     0.6749
+    ]
+   },
+   "groups": [
+    [
      "sofa"
+    ],
+    [
+     "chair"
+    ],
+    [
+     "mirror"
+    ],
+    [
+     "pouf"
+    ]
+   ]
+  },
+  "dining_kitchen": {
+   "layers": [
+    {
+     "id": "chair.back",
+     "slot": "chair",
+     "box": [
+      0.10352,
+      0.41309,
+      0.6224,
+      1
+     ]
+    },
+    {
+     "id": "dining",
+     "slot": "dining",
+     "box": [
+      0.16927,
+      0.34473,
+      0.67773,
+      0.89844
+     ]
+    },
+    {
+     "id": "chair.front",
+     "slot": "chair",
+     "box": [
+      0.10091,
+      0.50098,
+      0.51758,
+      1
+     ]
+    }
+   ],
+   "plates": {
+    "dining": [
+     0.4088,
+     0.8809
+    ],
+    "chair": [
+     0.3625,
+     0.3917
+    ]
+   },
+   "groups": [
+    [
+     "chair",
+     "dining"
+    ]
+   ]
+  },
+  "bedroom_bed": {
+   "layers": [
+    {
+     "id": "night.right",
+     "slot": "night",
+     "box": [
+      0.10417,
+      0.44043,
+      0.67904,
+      0.84961
+     ]
+    },
+    {
+     "id": "bed",
+     "slot": "bed",
+     "box": [
+      0.18294,
+      0.25195,
+      0.90299,
+      1
+     ]
+    },
+    {
+     "id": "night.left",
+     "slot": "night",
+     "box": [
+      0.11589,
+      0.46289,
+      0.29427,
+      0.77832
+     ]
+    }
+   ],
+   "plates": {
+    "bed": [
+     0.5625,
+     0.916
+    ],
+    "night": [
+     0.3013,
+     0.7536
+    ]
+   },
+   "groups": [
+    [
+     "night",
+     "bed"
+    ]
+   ]
+  },
+  "bedroom_vanity": {
+   "layers": [
+    {
+     "id": "vanity",
+     "slot": "vanity",
+     "box": [
+      0.11393,
+      0.2041,
+      0.49349,
+      0.95312
+     ]
+    },
+    {
+     "id": "bed",
+     "slot": "bed",
+     "box": [
+      0.29102,
+      0.58008,
+      1,
+      1
+     ]
+    }
+   ],
+   "plates": {
+    "bed": [
+     0.6613,
+     0.916
+    ],
+    "vanity": [
+     0.2138,
+     0.8847
+    ]
+   },
+   "groups": [
+    [
+     "vanity",
+     "bed"
+    ]
+   ]
+  },
+  "room2_desk": {
+   "layers": [
+    {
+     "id": "desk",
+     "slot": "desk",
+     "box": [
+      0.16862,
+      0.40137,
+      0.57682,
+      1
+     ]
+    },
+    {
+     "id": "deskchair",
+     "slot": "deskchair",
+     "box": [
+      0.41276,
+      0.33301,
+      0.77604,
+      0.96191
+     ]
+    }
+   ],
+   "plates": {
+    "deskchair": [
+     0.5463,
+     0.8486
+    ],
+    "desk": [
+     0.38,
+     0.9109
+    ]
+   },
+   "groups": [
+    [
+     "desk",
+     "deskchair"
+    ]
+   ]
+  },
+  "room2_bed": {
+   "layers": [
+    {
+     "id": "single",
+     "slot": "single",
+     "box": [
+      0.29883,
+      0.2959,
+      0.72786,
+      0.99121
+     ]
+    }
+   ],
+   "plates": {
+    "single": [
+     0.48,
+     0.8996
+    ]
+   },
+   "groups": [
+    [
+     "single"
     ]
    ]
   }

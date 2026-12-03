@@ -81,7 +81,6 @@
 
     trackWithSound = withSound;
 
-    // load() прервёт старый play(): его результат уже не нужен.
     ++attempt;
     pending = false;
     legacyFailure = null;
@@ -101,7 +100,6 @@
         try {
           video.currentTime = pos;
         } catch (error) {
-          // Старый движок может запретить seek.
         }
       };
 
@@ -140,7 +138,7 @@
           video.pause();
         }
       }
-      soundEvent("avelio:sound-stop");
+      soundEvent("germa:sound-stop");
     }
   }
 
@@ -156,10 +154,10 @@
     var detail = { on: on, source: source };
 
     if (typeof window.CustomEvent === "function") {
-      event = new CustomEvent("avelio:sound", { detail: detail });
+      event = new CustomEvent("germa:sound", { detail: detail });
     } else {
       event = document.createEvent("CustomEvent");
-      event.initCustomEvent("avelio:sound", false, false, detail);
+      event.initCustomEvent("germa:sound", false, false, detail);
     }
 
     video.dispatchEvent(event);
@@ -224,8 +222,6 @@
       pending = false;
       legacyFailure = null;
 
-      // pause()/load() могут прервать ещё ожидающий play().
-      // Это не отказ политики автозапуска и не повод показывать кнопку.
       if (error && error.name === "AbortError") {
         if (withSound) {
           autoSoundOff("fail");
@@ -259,14 +255,11 @@
 
         pending = false;
 
-        // При play() уже играющего ролика нового playing может не быть.
         if (!video.paused && !video.seeking && video.readyState >= 3) {
           markPlaying();
         }
       }, failed);
     } else {
-      // Старый play() возвращает undefined. Не принимаем paused или
-      // отсутствие playing по таймеру за отказ: сеть может быть медленной.
       legacyFailure = failed;
 
       if (!video.paused && !video.seeking && video.readyState >= 3) {
@@ -280,8 +273,6 @@
       return;
     }
 
-    // Пока play() ждёт сеть, не создаём дополнительные запросы.
-    // Для старого play() без Promise повторная реальная попытка допустима.
     if (pending && !legacyFailure) {
       return;
     }
@@ -291,23 +282,19 @@
   }
 
   function startWithSound(source) {
-    soundEvent("avelio:sound-start");
+    soundEvent("germa:sound-start");
     otherSounds = Object.create(null);
     held = false;
 
-    // Инвалидируем результаты предыдущих, ещё ожидающих попыток.
     ++attempt;
     pending = false;
     legacyFailure = null;
 
     useTrack(true);
 
-    // На каждый запрос звука — с начала, не только на первый.
     try {
       video.currentTime = 0;
     } catch (error) {
-      // Старые движки могут запрещать seek до loadedmetadata.
-      // У ещё не загруженного ролика начальная позиция и так нулевая.
     }
 
     setSound(true);
@@ -330,7 +317,6 @@
     setSound(false);
     announce(false, source);
 
-    // Звуковой play() ещё не ответил: его отказ уже не обработается — запускаем без звука заново.
     if (source === "away" && wasPending && !held && !hasOtherSounds()) {
       requestPlay(false);
     }
@@ -340,13 +326,12 @@
     }
   }
 
-  document.addEventListener("avelio:sound-start", function (event) {
+  document.addEventListener("germa:sound-start", function (event) {
     var source = event.detail && event.detail.source;
     if (typeof source !== "string" || source === "hero") {
       return;
     }
 
-    // После load() paused уже не показывает, играл ли ролик.
     var wasPlaying = !video.paused || pending || Boolean(legacyFailure);
 
     otherSounds[source] = true;
@@ -355,7 +340,6 @@
     }
     autoSoundOff("away");
 
-    // Наша пауза не должна выглядеть как отказ автозапуска.
     ++attempt;
     pending = false;
     legacyFailure = null;
@@ -363,7 +347,7 @@
     video.pause();
   });
 
-  document.addEventListener("avelio:sound-stop", function (event) {
+  document.addEventListener("germa:sound-stop", function (event) {
     var source = event.detail && event.detail.source;
     if (typeof source !== "string" || source === "hero") {
       return;
@@ -374,7 +358,6 @@
       return;
     }
 
-    // При смене источника stop может прийти раньше нового start.
     setTimeout(function () {
       if (hasOtherSounds() || !held) {
         return;
@@ -386,7 +369,6 @@
   });
 
   video.addEventListener("ended", function () {
-    // Mi Браузер может сам приглушить ролик кнопкой громкости — конец всё равно возвращает немую копию.
     if (video.muted !== false && !soundOn) {
       return;
     }
@@ -396,8 +378,6 @@
     try {
       video.currentTime = 0;
     } catch (error) {
-      // Старые движки могут запрещать seek до loadedmetadata.
-      // У ещё не загруженного ролика начальная позиция и так нулевая.
     }
 
     if (!held) {
@@ -425,13 +405,10 @@
     if (document.hidden) {
       autoSoundOff("away");
     } else if (video.paused && !soundOn && !held && !hasOtherSounds() && !pending) {
-      // В скрытой вкладке браузер мог не запустить немую копию — запускаем, вернувшись.
       requestPlay(false);
     }
   });
 
-  // Capture на родителе выполняется раньше click-обработчика на video,
-  // независимо от порядка подключения двух файлов.
   frame.addEventListener("click", function (event) {
     if (event.target !== video) {
       return;
@@ -502,7 +479,6 @@
     scheduleVisibilityCheck();
   }
 
-  // Все свойства и атрибуты выставляются до первого явного play().
   setSound(false);
   video.playsInline = true;
   video.setAttribute("playsinline", "");

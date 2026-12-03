@@ -1,6 +1,5 @@
 <!doctype html><html lang="uk"><head><meta charset=utf8>
 <meta name="robots" content="noindex, nofollow"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="only light">
-<!-- avelio-meta -->
 <title>Germa — меблі з китайських фабрик</title>
 <meta name="description" content="Germa — меблі з китайських фабрик на ваш смак. Безкоштовно покажемо вашу кімнату з нашими меблями за фото або зробимо дизайн-план всієї квартири за кресленням.">
 <link rel="canonical" href="https://ishankulovamin4-max.github.io/germa/">
@@ -24,11 +23,9 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#FFFFFF">
-<!-- /avelio-meta -->
 <style>:root{color-scheme:only light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <meta name="claude:viewport-fit-sides" content="cover">
 <script>
-/* Сцены первого экрана в /ua/ нет (Munisa 30.11): блоки ниже не ждут её, отложенные картинки (data-defer-src) получают адрес сразу. */
 (function () {
   function undefer() {
     var deferred = document.querySelectorAll("img[data-defer-src]");
@@ -37,26 +34,17 @@
       deferred[k].removeAttribute("data-defer-src");
     }
   }
-  window.avelioAfterScene = function (fn) { undefer(); fn(); };
-  window.avelioSceneDone = function () {};
+  window.germaAfterScene = function (fn) { undefer(); fn(); };
+  window.germaSceneDone = function () {};
   document.addEventListener("DOMContentLoaded", undefer);
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Шрифт не держит отрисовку: из Китая таблица Google может висеть десятки секунд — текст сразу системным, Onest подменяет его по приходу. -->
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="showcase.css">
 <style>
-  /*
-    Светлая галерея: белое поле, крупный чёрный текст, отдельный ролик
-    и две комнаты ступенькой. Цвет только в изображениях; латунь — мелкие
-    акценты примера (табличка, метки, рамка «Ваша комната»), как на странице
-    клиентки. Пример — журнальная раскладка без карточек; присылка — единственная
-    тёмная полоса. На низком телефоне текст занимает нижнюю часть ролика,
-    оставляя верхние 45% свободными.
-  */
   :root {
     color-scheme: only light;
     --white: #FFFFFF;
@@ -194,7 +182,6 @@
     text-decoration: underline;
   }
 
-  /* Первый экран: ролик — главный и самый крупный. На телефоне ролик, заголовок, текст и кнопки идут друг под другом. */
   .hero { display: flex; flex-direction: column; }
   .hero-copy { order: 1; padding-block: 14px 0; }
   .hero-copy h1 {
@@ -230,7 +217,6 @@
     object-fit: contain;
     background: var(--paper);
   }
-  /* Звук — латунная табличка внизу по центру ролика, как «Следующий подбор». */
   .sound-plate {
     position: absolute;
     z-index: 2;
@@ -267,7 +253,6 @@
     background: var(--plate);
   }
   .sound-dot svg { width: 16px; height: 16px; }
-  /* Мягкая пульсация латунного кольца. */
   .sound-dot::after {
     content: "";
     position: absolute;
@@ -289,7 +274,6 @@
     font-variant-numeric: tabular-nums;
   }
   .sound-time:empty { display: none; }
-  /* Со звуком — маленькая кнопка в углу; поле нажатия остаётся 44 точки. */
   .sound-off {
     position: absolute;
     z-index: 2;
@@ -327,10 +311,8 @@
   #hero-cta { width: 100%; min-height: 52px; }
   .hero-plan-link { justify-content: center; width: 100%; }
   .hero-aside { display: none; }
-  /* Коротко о главном справа от ролика (Munisa 02.12: «справа мало текста») — только с двух колонок; факты из FAQ и надписей ролика. */
   .hero-facts { display: none; margin: 0; padding: 0; list-style: none; }
 
-  /* Штрих чуть длиннее линии: кольцо и контуры смыкаются без щели. */
   .draw { stroke-dasharray: 1.02 1; }
   .will-draw .draw { stroke-dashoffset: 1.02; }
   .will-draw .fade { opacity: 0; }
@@ -518,7 +500,6 @@
   @media (min-width: 600px) {
     .site-header { min-height: 52px; }
     .brand svg { width: 136px; height: 34px; }
-    /* До 700 точек первый экран идёт одной колонкой, как на телефоне: в две колонки заголовок рвался бы по слову. */
     .hero-copy h1 { font-size: 34px; }
     .hero-copy p { max-width: 460px; font-size: 16px; line-height: 1.4; }
     .hero-action-content { max-width: 390px; }
@@ -529,7 +510,6 @@
   }
 
   @media (min-width: 700px) {
-    /* Две колонки: ролик в высоту окна слева, заголовок, текст и кнопки справа. */
     .hero {
       --hero-video-h: calc(100svh - 52px - 40px);
       display: grid;
@@ -545,7 +525,6 @@
       padding-right: max(16px, env(safe-area-inset-right, 0px));
     }
     .hero .hero-copy { grid-area: copy; padding: 0; container-type: inline-size; }
-    /* Размер от ширины колонки: заголовок ложится в три-четыре строки, не по слову. */
     .hero-copy h1 { font-size: clamp(30px, 10.6cqw, 60px); }
     .hero-copy p { margin-top: 16px; }
     .video-column { grid-area: video; padding: 0; }
@@ -561,7 +540,6 @@
     }
     .hero-facts li { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: 14px; line-height: 1.35; }
     .hero-facts b { color: var(--ink); font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
-    /* Горизонтальный ролик: во всю ширину сверху, заголовок и кнопки под ним. */
     .hero.is-landscape {
       grid-template-columns: minmax(0, 1fr);
       grid-template-rows: auto;
@@ -586,7 +564,6 @@
     }
     .hero-copy h1 { line-height: 1.01; letter-spacing: -.055em; }
     .hero-plan-link { display: flex; }
-    /* Горизонтальный ролик на компьютере: ролик крупно слева, заголовок и кнопки справа. */
     .hero.is-landscape {
       grid-template-columns: min(calc(var(--hero-video-h) * var(--video-ratio)), 64%) minmax(0, 1fr);
       grid-template-rows: 1fr auto auto 1fr;
@@ -600,7 +577,6 @@
   }
 
   @media (min-width: 1280px) {
-    /* Ролик слева, справа заголовок, текст и кнопки (Munisa 30.11); пара колонок по центру страницы. */
     .hero:not(.is-landscape) {
       grid-template-columns: min(max(300px, calc(var(--hero-video-h) * var(--video-ratio))), 40%) minmax(0, 560px);
       grid-template-rows: 1fr auto auto 1fr;
@@ -609,7 +585,6 @@
       column-gap: clamp(64px, 7vw, 112px);
     }
     .hero:not(.is-landscape) .hero-actions { padding-top: 32px; }
-    /* Дуга по центру за роликом; текст лежит поверх неё. */
     .hero:not(.is-landscape) .video-column { isolation: isolate; }
     .hero:not(.is-landscape) .video-column::before {
       content: "";
@@ -633,18 +608,12 @@
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { scroll-behavior: auto !important; }
-    /* Готовый кадр рамки без движения. */
     .will-draw .draw { stroke-dashoffset: 0; }
     .will-draw .fade { opacity: 1; }
     .sound-plate { transition: none; }
     .sound-dot::after { display: none; animation: none; }
   }
 
-  /*
-    Блоки 4–10 полной страницы. Те же токены, что в начале: белое поле,
-    чёрный текст, цвет только на фото. Тёмное большое место одно — финал.
-    Ширина фото ограничена качеством: 1100 → 550, 1400 → 700, 1448 → 724.
-  */
   .f-wrap {
     width: 100%;
     max-width: 1600px;
@@ -652,7 +621,6 @@
     padding-left: max(20px, env(safe-area-inset-left, 0px));
     padding-right: max(20px, env(safe-area-inset-right, 0px));
   }
-  /* Зазор между блоками один: нижний отступ; верхний — только у первого белого блока после тёмной формы. */
   .f-block { padding-block: 0 96px; background: var(--white); color: var(--ink); }
   .send-section + .f-block { padding-top: 96px; }
   .f-head { padding-bottom: 36px; }
@@ -840,7 +808,6 @@
     .send-section + .f-block { padding-top: 140px; }
     .f-head { padding-bottom: 56px; }
     .f-lead { font-size: 17px; }
-    /* Заголовок строкой сверху, под ним вопросы в две колонки: без пустоты под заголовком. */
     .f-two { gap: 56px; }
     .f-terms { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 56px; }
     .f-faq-list { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 64px; align-items: start; }
@@ -855,7 +822,6 @@
     .f-head .f-eyebrow { min-width: 180px; margin-bottom: 0; padding-top: 10px; }
   }
 
-  /* Вопросы (фаза 35, Task 4): 4 вопроса одной колонкой; на компьютере заголовок слева, вопросы справа. */
   .f-faq .f-two {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -879,13 +845,6 @@
     .f-faq-list details::details-content { transition: none; }
   }
 
-  /*
-    Как это работает: запись экрана дизайн-плана клиентки. Окно плана с вкладками-миниатюрами,
-    курсор нажимает сам. Дорожка «Ремонт уже есть» — тот же экран: фото, место, наш показ.
-    Всё в окне нажимается: миниатюры, комнаты на виде сверху, диван, табличка. Пока человек смотрит сам,
-    запись стоит. Кадр 3 : 2, как у картинок комнат. Без движения — последний кадр дорожки, нажатия меняют кадр сразу.
-    Смены видов (круг из точки нажатия, наезд в комнату, шторка) ведёт process.js; здесь — состояния и мелкое движение.
-  */
   :root {
     --p-veil: #FFFFFF8C;
     --p-paper: #F8F7F4;
@@ -927,7 +886,6 @@
     overflow: clip;
     transition: opacity 1s ease, transform 1.4s var(--p-ease), box-shadow .6s;
   }
-  /* Окно поднимается из глубины, когда до него докрутили; шаги и кнопки — следом. */
   .f-process.pre .p-screen { opacity: 0; transform: perspective(1600px) rotateX(8deg) translateY(48px) scale(.97); }
   .p-steps li, .p-actions { transition: opacity .8s ease, translate 1.1s var(--p-ease); }
   .f-process.pre .p-steps li, .f-process.pre .p-actions { opacity: 0; translate: 0 18px; }
@@ -968,14 +926,11 @@
     overflow: clip;
     isolation: isolate;
   }
-  /* Слои видов в своём контексте: их растущий z-index не перекрывает подпись и карточку.
-     Невидимый слой не ловит нажатий и не берёт фокус. */
   .p-panes { position: absolute; inset: 0; isolation: isolate; }
   .p-pane { position: absolute; inset: 0; visibility: hidden; opacity: 0; background: var(--white); }
   .p-pane.on { visibility: visible; opacity: 1; }
   .p-pane img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .p-paper img { padding: 3%; object-fit: contain; }
-  /* Мебель ложится на присланный чертёж шторкой слева направо (process.js), за шторкой идёт линия. */
   .p-sweep {
     position: absolute;
     top: 0;
@@ -991,13 +946,11 @@
   }
   .p-sweep.light { background: var(--white); box-shadow: 0 0 22px 6px var(--p-veil); }
 
-  /* Вид сверху: картинка и метки комнат в одной рамке по пропорциям картинки. */
   .p-iso { background: var(--p-paper); }
   .p-map { position: absolute; inset: 0; height: 100%; max-width: 100%; aspect-ratio: 1622 / 1282; margin: auto; transform: scale(.92); transition: transform 1.6s var(--p-ease); }
   .p-iso.on .p-map { transform: none; }
   .p-map img { object-fit: contain; }
 
-  /* Метка: точка с расходящимся кольцом и подпись. Сама кнопка — 32 точки, чтобы попасть пальцем. */
   .p-spot {
     position: absolute;
     left: var(--x);
@@ -1044,15 +997,12 @@
   .p-spot-left > span { left: auto; right: calc(100% - 4px); }
   .p-spot:focus-visible, .p-sofa:focus-visible, .p-plate:focus-visible, .p-thumbs button:focus-visible, .p-expand:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   @keyframes p-pulse { from { transform: scale(1); opacity: 1; } to { transform: scale(2.6); opacity: 0; } }
-  /* Метки комнат появляются по одной, когда вид сверху уже встал. */
   .p-iso.on .p-map .p-spot { animation: p-pop .6s var(--p-ease) calc(.6s + var(--n) * .1s) both; }
   @keyframes p-pop { from { opacity: 0; scale: .6; } }
 
-  /* Комнаты: при показе камера медленно подъезжает. */
   .p-room.on { animation: p-drift 12s cubic-bezier(.25, .1, .25, 1) both; }
   @keyframes p-drift { from { scale: 1; } to { scale: 1.05; } }
 
-  /* Гостиная: другие диваны — слои по рамке дивана, контур по силуэту поверх них, кнопка — во всю рамку. */
   .p-piece, .p-line, .p-sofa { position: absolute; left: 32.227%; top: 41.992%; width: 41.927%; height: 35.645%; }
   .p-piece { visibility: hidden; }
   .p-piece.on { visibility: visible; }
@@ -1086,7 +1036,6 @@
   .p-plate.bump, .p-chip.bump { animation: p-bump .5s var(--p-ease); }
   @keyframes p-bump { from { opacity: 0; translate: 0 -6px; filter: blur(3px); } }
 
-  /* Ремонт уже есть: снимок, наезд на место у окна (x .32, y .26, ширина и высота .68), наш показ шторкой. */
   .p-cam { position: absolute; inset: 0; transform-origin: 0 0; transition: transform 1.2s cubic-bezier(.65, 0, .35, 1); }
   .p-cam.crop { transform: translate(-47.06%, -38.24%) scale(1.4706); }
   .p-after { position: absolute; inset: 0; clip-path: inset(0 100% 0 0); transition: clip-path 1.3s cubic-bezier(.65, 0, .35, 1); }
@@ -1120,7 +1069,6 @@
     font-weight: 600;
     line-height: 1.3;
   }
-  /* Карточка вещи из плана: фото, код, размер. На телефоне — полоса снизу, на компьютере — справа. */
   .p-card {
     position: absolute;
     left: 8px;
@@ -1166,7 +1114,6 @@
   .p-thumbs li:first-child img, .p-thumb-iso img { object-fit: contain; }
   .p-thumb-iso { background: var(--p-paper); }
   .p-thumbs .p-part img { transform-origin: 0 0; transform: translate(-47.06%, -38.24%) scale(1.4706); }
-  /* Рамка выбранной миниатюры переезжает к новой. */
   .p-frame {
     position: absolute;
     left: 0;
@@ -1182,7 +1129,6 @@
   }
   .p-frame.on { opacity: 1; }
 
-  /* Курсор: тёмная точка с белым кольцом, видна на светлых и тёмных кадрах. Путь по дуге задаёт process.js. */
   .p-cursor {
     position: absolute;
     left: 0;
@@ -1245,7 +1191,6 @@
   .p-actions { display: grid; justify-items: start; gap: 12px; margin-top: 28px; }
   .p-actions .button { width: 100%; }
 
-  /* Наведение мышью: подсказки, что нажимается. На касаниях не залипает. */
   @media (hover: hover) {
     .p-expand:hover { border-color: var(--ink); background: var(--ink); color: var(--white); }
     .p-spot:hover::before, .p-sofa:hover .p-spot::before { transform: scale(1.2); }
@@ -1258,9 +1203,7 @@
   }
 
   @media (max-width: 599px) {
-    /* Метка на фото стоит правее середины: подпись справа от точки уходила за край кадра. */
     .p-spot-photo > span { left: auto; right: calc(100% - 4px); }
-    /* Карточка здесь — полоса снизу поверх таблички: край таблички выглядывал из-под неё, курсор стоял на тексте. */
     .p-plate { transition: background .25s, box-shadow .25s, opacity .3s; }
     .p-view:has(.p-card.on) .p-plate { opacity: 0; }
     .p-screen:has(.p-card.on) .p-cursor { opacity: 0; transition-delay: .4s; }
@@ -1271,14 +1214,12 @@
     .p-view { margin: 12px 12px 0; }
     .p-thumbs { gap: 8px; padding: 10px 12px 12px; }
     .p-plate, .p-plate b, .p-spot > span { font-size: 12px; }
-    /* Справа сверху: снизу карточка закрывала конец таблички с размером. */
     .p-card { inset: 12px 12px auto auto; width: min(250px, 46%); grid-template-columns: 40% minmax(0, 1fr); gap: 10px; padding: 6px; }
     .p-card p { font-size: 12px; }
     .p-card b { font-size: 13px; }
     .p-actions .button { width: auto; min-width: 300px; }
   }
 
-  /* Заголовок строкой сверху; слева вкладки, шаги и кнопки, справа запись экрана. */
   @media (min-width: 1000px) {
     .f-process-layout {
       grid-template-columns: minmax(300px, 5fr) minmax(0, 7fr);
@@ -1302,10 +1243,6 @@
     .f-process *, .f-process *::before, .f-process *::after { transition: none !important; animation: none !important; }
     .p-bar { display: none; }
   }
-  /*
-    От снимка до адреса: путь заказа из шести остановок и живой телефон с перепиской.
-    Телефон — пример, смысл несёт путь. Наши сообщения слева, сообщения человека справа.
-  */
   .f-order { --o-halo: rgb(190 146 74 / .22); }
   .o-layout { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "phone" "path" "terms" "cta"; }
   .o-head { grid-area: head; }
@@ -1381,7 +1318,6 @@
   .o-name { display: grid; flex: 1; min-width: 0; font-size: 15px; font-weight: 600; line-height: 1.2; }
   .o-name small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; font-weight: 400; color: var(--muted); }
 
-  /* Видимая пилюля — 32 px, область нажатия — 100 × 40 px. */
   .o-voice-toggle {
     position: relative;
     display: inline-flex;
@@ -1450,7 +1386,6 @@
     .o-voice-toggle:hover::before { background: var(--plate); border-color: var(--brass); }
   }
 
-  /* Лента прижата к низу; новый пузырь поднимает прежние без масштабирования. */
   .o-feed {
     position: absolute;
     top: 96px;
@@ -1509,7 +1444,6 @@
   }
   .o-typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--brass); opacity: .35; }
 
-  /* Предметные сцены: статичные материалы и свет, движение — только в order.js. */
   .o-live { box-sizing: border-box; width: 84%; max-width: 280px; padding: 8px 8px 10px; font-size: 14px; line-height: 1.35; }
   .o-live p { margin: 8px 0 0; padding: 0; }
   .o-live p + p { margin-top: 4px; }
@@ -1596,7 +1530,6 @@
   .o-send { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); }
   .o-send svg { width: 15px; height: 15px; fill: none; stroke: var(--white); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
-  /* Путь меряется по серединам остановок; его движение тоже умеет ждать. */
   .o-path {
     --o-top: 28px;
     --o-rail: 0px;
@@ -1687,10 +1620,6 @@
     .f-order[data-voice="loading"] .o-equalizer { display: none; }
   }
 
-  /* Фаза 35, Task 3 (вид ChatGPT): проверка в Китае у шага 4, короткий телефон до 599 px. */
-  /* Проверка в Китае: постоянная заметка под четвёртой остановкой.
-     Кнопка остаётся единственной в li; её геометрия не меняется.
-     Отступ совмещает заметку с текстом остановки, справа от линии пути. */
   .f-order .o-china {
     display: grid;
     grid-template-columns: 104px minmax(0, 1fr);
@@ -1700,8 +1629,6 @@
     margin: 2px 0 14px 37px;
   }
 
-  /* Размер места под фото известен до загрузки.
-     Пропорции исходника сохранены, обрезки и новых теней нет. */
   .f-order .o-china img {
     display: block;
     width: 104px;
@@ -1721,9 +1648,6 @@
     text-wrap: pretty;
   }
 
-  /* Только мобильный телефон: сохраняем ширину и размер текста,
-     но заменяем вытянутый корпус компактным.
-     Телефон на планшете и компьютере остаётся без изменений. */
   @media (max-width: 599px) {
     .f-order .o-phone {
       box-sizing: border-box;
@@ -1732,8 +1656,6 @@
       aspect-ratio: auto;
     }
 
-    /* Шапка занимает 80 px вместо 96 px.
-       Кнопка озвучки сохраняет область нажатия 100 × 40 px. */
     .f-order .o-status {
       box-sizing: border-box;
       height: 30px;
@@ -1751,9 +1673,6 @@
       height: 50px;
     }
 
-    /* Лента остаётся абсолютной и прижатой к низу.
-       Доступно 320 px: пузырь высотой 275 px, нижний отступ
-       и край предыдущего сообщения. Затухание сокращено до 12 px. */
     .f-order .o-feed {
       top: 80px;
       bottom: 44px;
@@ -1761,7 +1680,6 @@
       mask-image: linear-gradient(var(--clear), var(--ink) 12px);
     }
 
-    /* Компактная декоративная строка ввода без изменения вложенности. */
     .f-order .o-input {
       box-sizing: border-box;
       height: 44px;
@@ -1783,14 +1701,10 @@
       height: 3px;
     }
 
-    /* При однострочной подписи фигура занимает 500 px:
-       корпус 464 px + существующий зазор 16 px + подпись 20 px. */
     .f-order .o-figure figcaption {
       line-height: 20px;
     }
   }
-  /* Звук записи блока «Как это работает» (#f-process): кнопка в верхней полосе окна. */
-/* Звук записи — компактная латунная табличка в верхней полосе. */
 #f-process .p-screen-top {
   min-width: 0;
 }
@@ -1837,7 +1751,6 @@
   transition: box-shadow 200ms ease;
 }
 
-/* Высота поля нажатия — 44 px, сама табличка ниже. */
 #f-process .p-sound::before {
   content: "";
   position: absolute;
@@ -1908,7 +1821,6 @@
   70%, 100% { transform: scale(1.45); opacity: 0; }
 }
 
-/* Заголовок уступает место кнопке, подпись звука не обрезается. */
 @media (max-width: 599px) {
   #f-process .p-screen-top {
     gap: 7px;
@@ -1942,7 +1854,6 @@
 }
 </style>
 <style id="examples-ac-css">
-/* Общая секция и акт 1. Глобальные токены и .shell не переопределяются. */
 .examples-ac {
   --exa-act-gap: 64px;
   padding-block: 32px 56px;
@@ -2193,7 +2104,6 @@
     width 220ms cubic-bezier(.22, 1, .36, 1);
 }
 
-/* Обрезание находится снаружи этой 3D-сцены. */
 .examples-ac .exa-slats {
   position: absolute;
   inset: 0;
@@ -2359,7 +2269,6 @@
     transition: none;
   }
 }
-/* Фаза 35, Task 2 (вид ChatGPT): «По фото — бесплатно» — тихая строка, кнопка ушла под строку вещей. */
 .examples-ac .exa-photo-intro {
   display: block;
   min-height: 0;
@@ -2372,7 +2281,6 @@
   line-height: 24px;
 }
 
-/* Строка вещей выбранного подбора. */
 .examples-ac .exa-products {
   width: 100%;
   max-width: 900px;
@@ -2508,7 +2416,6 @@
   text-underline-offset: 3px;
 }
 
-/* Основное действие — в том же виде, что «Прислать чертёж». */
 .examples-ac .exa-photo-actions {
   display: flex;
   justify-content: flex-end;
@@ -2631,7 +2538,6 @@
   }
 }
 
-/* Окно вещи из строки примера. */
 .examples-ac .exa-item-dialog {
   box-sizing: border-box;
   width: calc(100% - 32px);
@@ -2864,7 +2770,6 @@
     transition: none;
   }
 }
-/* Интервал между актами и нижний padding уже заданы в examples.css. */
 .examples-ac .exa-plan-act {
   display: flex;
   flex-direction: column;
@@ -2935,7 +2840,6 @@
   touch-action: pan-x pan-y;
 }
 
-/* 1.8 W = 2.4 × (3/4 W). Полоса прокрутки не участвует в высоте кадра. */
 .examples-ac .exa-plan-canvas {
   position: relative;
   width: 180%;
@@ -2979,10 +2883,6 @@
   vector-effect: non-scaling-stroke;
 }
 
-/*
- * Нормированная прорисовка выполняется в масках без non-scaling-stroke.
- * Видимые исходные пути сохраняют постоянную толщину в CSS px.
- */
 .examples-ac .exa-plan-draw {
   fill: none;
   stroke: var(--white);
@@ -3154,7 +3054,6 @@
   }
 }
 
-/* Вторая часть примера: «Прислать чертёж» и вход в окно плана клиентки (вид — ChatGPT 14.11). */
 .examples-ac .exa-plan-actions {
   display: flex;
   flex-direction: column;
@@ -3220,7 +3119,7 @@
 </style>
 <link rel="stylesheet" href="video/hero-video.css">
 
-<div id="avelio-start" lang="uk">
+<div id="germa-start" lang="uk">
   <header class="site-header shell">
     <a class="brand" href="#hero" aria-label="Germa — початок">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="-11.04 -12.54 546.08 125.08" fill="currentColor" role="img" aria-label="Germa">
@@ -3262,7 +3161,6 @@
       <div class="hero-stage shell">
         <div class="video-column">
           <div class="video-frame">
-            <!-- Ролик: фоном немые копии без звуковой дорожки (video/hero-silent.mp4, на телефоне video/hero-phone-silent.mp4) — кнопка громкости или браузер не могут включить голос, которого в файле нет. Со звуком — video/hero.mp4 / hero-phone.mp4 из data-sound-src. Заменили hero.mp4 — пересоздать копию: ffmpeg -i hero.mp4 -map 0:v:0 -c copy -an -movflags +faststart hero-silent.mp4. Звук, «▶» и запуск — video/hero-video.js. -->
             <video id="hero-video" muted playsinline webkit-playsinline x5-playsinline autoplay loop preload="metadata" poster="video/hero.jpg" aria-label="Відео Germa: шоурум у Фошані">
               <source src="video/hero-phone-silent.mp4" data-sound-src="video/hero-phone.mp4" type="video/mp4" media="(max-width: 699px)">
               <source src="video/hero-silent.mp4" data-sound-src="video/hero.mp4" type="video/mp4">
@@ -3645,8 +3543,6 @@
           <button class="p-track" type="button" data-track="plan" aria-pressed="true">Ремонту ще немає</button>
           <button class="p-track" type="button" data-track="photo" aria-pressed="false">Ремонт уже є</button>
         </div>
-        <!-- Запись экрана: будто человек сам листает дизайн-план клиентки. Миниатюры, комнаты на виде сверху,
-             диван и табличка нажимаются: запись встаёт и ждёт, пока человек смотрит сам. -->
         <div class="f-process-media">
           <div class="p-screen">
             <div class="p-screen-top">
@@ -4243,7 +4139,6 @@
           <h2 id="f-faq-title">Що важливо знати.</h2>
         </div>
         <div>
-          <!-- На компьютере заголовок слева, вопросы одной колонкой справа. -->
           <div class="f-faq-list">
             <div class="f-faq-col">
               <details>
@@ -4283,7 +4178,6 @@
     </section>
   </main>
 
-  <!-- Окна поверх страницы: весь дизайн-план клиентки (вход — во второй части примера) и весь каталог (вход — витрина). -->
   <dialog class="f-plan-dialog" id="f-plan-dialog" aria-labelledby="f-plan-dialog-title" hidden>
     <div class="f-plan-dialog-bar">
       <p id="f-plan-dialog-title">Приклад: дизайн-план квартири клієнта</p>
@@ -4321,7 +4215,6 @@
     if (!video.videoWidth || !video.videoHeight) return;
     root.style.setProperty("--video-ratio", String(video.videoWidth / video.videoHeight));
     $("hero").classList.toggle("is-landscape", video.videoWidth >= video.videoHeight);
-    // Длина ролика на табличке звука — из самого файла.
     if (Number.isFinite(video.duration) && video.duration > 0) {
       const seconds = Math.round(video.duration);
       $("sound-time").textContent = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
@@ -4330,7 +4223,6 @@
   video.addEventListener("loadedmetadata", videoLayout);
   if (video.readyState >= 1) videoLayout();
 
-  // Звук, запуск ролика и «▶» — video/hero-video.js.
 
   function updateResponsiveElements() {
     $("header-cta").hidden = !desktop.matches;
@@ -4385,7 +4277,6 @@
   let objectURLs = [];
   let sendingLead = false;
 
-  // Свои короткие сообщения показываем и для обязательных полей.
   form.noValidate = true;
 
   function showLeadError(code) {
@@ -4448,7 +4339,6 @@
       if (!blob || blob.type !== "image/jpeg" || blob.size > file.size) return file;
       return new File([blob], "photo-" + (index + 1) + ".jpg", { type: "image/jpeg" });
     } catch {
-      // В том числе HEIC на устройствах без декодера.
       return file;
     } finally {
       if (bitmap) bitmap.close();
@@ -4490,9 +4380,7 @@
   $("branch-photo").addEventListener("change", () => setBranch("photo"));
   $("branch-plan").addEventListener("change", () => setBranch("plan"));
 
-  // Кнопки заявки ведут к полю «Выбрать фото» (фаза 35, Task 4). Одна колонка (телефон, планшет): наверх окна —
-  // форма: строка выбранной вещи, «Что у вас сейчас?» и поле целиком. Две колонки: начало #send, поле и так в окне.
-  const formTwoCols = matchMedia("(min-width: 1000px)"); // та же граница, что у .send-layout в две колонки
+  const formTwoCols = matchMedia("(min-width: 1000px)");
   function scrollToForm() {
     (formTwoCols.matches ? $("send") : $("send-form")).scrollIntoView({ behavior: "auto", block: "start" });
   }
@@ -4620,7 +4508,6 @@
       $("choose-files").focus();
       return;
     }
-    // Фото сжимаются перед отправкой: до сжатия — только число файлов, размеры — после подготовки.
     const sizeError = $("branch-plan").checked
       ? leadSizeError(selectedFiles)
       : (selectedFiles.length > 10 ? "too_many_files" : null);
@@ -4661,7 +4548,6 @@
     let timer;
     try {
       const files = [];
-      // Один bitmap и один canvas за раз, независимо от числа файлов.
       for (let index = 0; index < originals.length; index++) {
         files.push(project === "photo"
           ? await prepareLeadPhoto(originals[index], index)
@@ -4729,10 +4615,8 @@
   "use strict";
 
   const $ = (id) => document.getElementById(id);
-  // Форма стоит под текстом присылки, пока страница идёт в одну колонку.
   const oneColumn = matchMedia("(max-width: 999px)");
 
-  // Ссылки внутри страницы: держим прокрутку у себя, адрес страницы не меняется.
   document.querySelectorAll('a[href^="#"]:not([data-upload-kind])').forEach((link) => {
     link.addEventListener("click", (event) => {
       const target = $(link.getAttribute("href").slice(1));
@@ -4742,12 +4626,10 @@
     });
   });
 
-  // Выбранная вещь строкой над формой. Ветку и переход делает обработчик страницы.
   const picked = document.createElement("div");
   picked.className = "f-picked";
   picked.setAttribute("role", "status");
   picked.hidden = true;
-  // Картинка вещи — фон: так показываются и фото ленты, и клетка листа каталога.
   const pickedImage = document.createElement("span");
   pickedImage.className = "f-picked-img";
   const pickedText = document.createElement("span");
@@ -4777,12 +4659,10 @@
     if (oneColumn.matches) picked.scrollIntoView({ behavior: "auto", block: "start" });
   }
 
-  // Карточка каталога сайта (catalog/ → «Примерить в моей комнате») открывает /?pick=<код>:
-  // ветка «фото», вещь строкой над формой, переход к форме. Данные вещи — каталог мини-приложения.
   (() => {
     const code = (new URLSearchParams(location.search).get("pick") || "").toUpperCase();
     if (!/^[A-Z]+-[0-9]+$/.test(code)) return;
-    const source = "https://ishankulovamin4-max.github.io/avelio-catalog/";
+    const source = "https://ishankulovamin4-max.github.io/germa-catalog/";
     history.replaceState(history.state, "", location.pathname);
     fetch(source + "data/catalog.json", { mode: "cors" })
       .then((response) => (response.ok ? response.json() : null))
@@ -4799,13 +4679,11 @@
           });
         };
         show();
-        // Сцена основателей растёт после загрузки картинок — после неё ещё раз к форме.
-        (window.avelioAfterScene || ((run) => run()))(() => requestAnimationFrame(show));
+        (window.germaAfterScene || ((run) => run()))(() => requestAnimationFrame(show));
       });
   })();
 
-  // Витрина: «Примерить» ставит вещь строкой над формой, как лента каталога.
-  document.addEventListener("avelio-pick", (event) => {
+  document.addEventListener("germa-pick", (event) => {
     const { name, code, image } = event.detail;
     pick(name, code, {
       backgroundImage: `url("${image}")`,
@@ -4814,7 +4692,6 @@
     });
   });
 
-  // Весь дизайн-план квартиры клиента окном поверх страницы. Сам план — отдельная страница plan/index.html.
   const planDialog = $("f-plan-dialog");
   const planFrame = $("f-plan-frame");
   const planFallback = $("f-plan-fallback");
@@ -4825,7 +4702,6 @@
   function openPlan(opener) {
     planOpener = opener;
     if (!planFrame.hasAttribute("src")) planFrame.src = "plan/index.html?embed=1";
-    // План сам сообщает, что открылся; не дождались — даём открыть его отдельной страницей.
     if (!planReady) {
       clearTimeout(planTimer);
       planTimer = setTimeout(() => { planFallback.hidden = planReady; }, 8000);
@@ -4845,7 +4721,7 @@
   }
 
   addEventListener("message", (event) => {
-    if (event.source !== planFrame.contentWindow || !event.data || event.data.type !== "avelio-plan-ready") return;
+    if (event.source !== planFrame.contentWindow || !event.data || event.data.type !== "germa-plan-ready") return;
     planReady = true;
     clearTimeout(planTimer);
     planFallback.hidden = true;
@@ -4858,7 +4734,6 @@
     event.preventDefault();
     closePlan();
   });
-  // Кнопки призыва ведёт к форме обработчик страницы. Окно закрываем раньше него, на погружении.
   planDialog.addEventListener("click", (event) => {
     if (event.target.closest("[data-upload-kind]")) {
       closePlan(false);
@@ -4869,10 +4744,9 @@
     if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) closePlan();
   }, true);
   $("f-plan-page").addEventListener("click", () => {
-    try { sessionStorage.setItem("avelio-plan-from", "1"); } catch (error) {}
+    try { sessionStorage.setItem("germa-plan-from", "1"); } catch (error) {}
   });
 
-  // Строка вещей примера: карточка открывает окно вещи, «Примерить в моей комнате» ставит вещь над формой.
   const itemDialog = $("item-dialog");
   const itemPhoto = $("modal-photo");
   const itemNote = $("modal-image-note");
@@ -4887,7 +4761,6 @@
 
   function openItem(card) {
     const thumb = card.querySelector(".exa-product-media img");
-    // До отпускания очереди у миниатюры ещё нет src — путь берём из data-defer-src.
     const image = thumb.getAttribute("src") || thumb.getAttribute("data-defer-src");
     const name = card.querySelector(".exa-product-name").textContent.trim();
     const code = card.dataset.itemCode;
@@ -4940,7 +4813,6 @@
     event.preventDefault();
     closeItem();
   });
-  // Кнопку окна ведёт к форме обработчик страницы. Окно закрываем раньше него, на погружении.
   itemDialog.addEventListener("click", (event) => {
     if (event.target.closest("[data-upload-kind]")) {
       closeItem(false);
@@ -4950,7 +4822,6 @@
     const rect = itemDialog.getBoundingClientRect();
     if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) closeItem();
   }, true);
-  // После перехода к форме — вещь строкой над ней, как у витрины и каталога.
   $("modal-upload").addEventListener("click", () => {
     if (!itemPicked) return;
     pick(itemPicked.name, itemPicked.code, {
@@ -4960,16 +4831,14 @@
     });
   });
 
-  // Пришли с отдельной страницы плана: ветку формы она оставляет в sessionStorage.
-  // Без кэша возврата (страница в рамке) браузер ставит старую прокрутку уже после нашей, поэтому на этот заход её выключаем.
   try {
-    if (sessionStorage.getItem("avelio-send")) history.scrollRestoration = "manual";
+    if (sessionStorage.getItem("germa-send")) history.scrollRestoration = "manual";
   } catch (error) {}
   addEventListener("pageshow", () => {
     let kind = null;
     try {
-      kind = sessionStorage.getItem("avelio-send");
-      sessionStorage.removeItem("avelio-send");
+      kind = sessionStorage.getItem("germa-send");
+      sessionStorage.removeItem("germa-send");
     } catch (error) {}
     if (kind !== "photo" && kind !== "plan") return;
     planDialog.querySelector(`[data-upload-kind="${kind}"]`).click();
@@ -4979,9 +4848,6 @@
 (() => {
   "use strict";
 
-  // Как это работает: запись экрана дизайн-плана клиентки. Курсор сам нажимает миниатюры, комнаты на виде
-  // сверху, диван и табличку; новый вид раскрывается из точки нажатия. Всё это может нажать и человек:
-  // запись встаёт, а через 8 с без касаний идёт дальше с того, что сейчас на экране.
   const block = document.getElementById("f-process");
   const screen = block.querySelector(".p-screen");
   const view = block.querySelector(".p-view");
@@ -5008,15 +4874,12 @@
   const inOut = "cubic-bezier(.65, 0, .35, 1)";
   const soft = "cubic-bezier(.16, 1, .3, 1)";
 
-  // Диваны гостиной — те же, что в смене мебели плана клиентки (plan/swap/data.json). Нажатие ведёт по кругу.
   const sofas = { "PL-028": "218 × 90 × 78 см", "PL-045": "242 × 102 × 76 см", "PL-022": "220 × 85 × 69 см" };
   const codes = Object.keys(sofas);
   const lineOf = (code) => `plan/swap/living_sofa/sofa/line-${code}.webp`;
   const photoOf = (code) => `plan/swap/photo/${code}.jpg`;
   const change = "Змінюємо диван натисканням";
   const rooms = { living: 3, bedroom: 4, kitchen: 5, hall: 6 };
-  // how — чем сменить вид: fade; wipe — шторка, только с пустого чертежа; reveal — круг из точки нажатия;
-  // dive — наезд в комнату с вида сверху. tap — что нажимает курсор.
   const tracks = {
     plan: {
       title: "Дизайн-план квартири клієнтки",
@@ -5065,7 +4928,6 @@
   let width = innerWidth;
   const now = { pane: null, sofa: "PL-028", chip: chip.textContent, card: false, thumb: 0, shot: 0 };
 
-  // Звук загружаем только по нажатию. Буферы остаются для повторного рассказа.
   const phrases = { plan: [0, 1, 2, 3, 4, 7, 8, 9, 10], photo: [0, 1, 2, 3] };
   const effects = ["click", "pop", "whoosh", "slide", "transform", "ding"];
   const voiceURL = (name, scene) => `process/voice/${name}-${String(scene).padStart(2, "0")}.mp3`;
@@ -5106,7 +4968,6 @@
     soundButton.hidden = reduceMotion.matches;
   }
 
-  // Будущие звуки отменяем сразу, уже звучащие гасим за четверть секунды.
   function silence(state = "off") {
     const wasOn = soundState === "on" || soundState === "loading";
     ++soundTurn;
@@ -5122,7 +4983,6 @@
         try {
           source.stop(when > time ? time : time + .25);
         } catch {
-          // Источник мог уже закончиться.
         }
       }
       sources.clear();
@@ -5131,7 +4991,7 @@
     spoken.clear();
     soundStatus(state);
     if (wasOn) {
-      document.dispatchEvent(new CustomEvent("avelio:sound-stop", { detail: { source: "process" } }));
+      document.dispatchEvent(new CustomEvent("germa:sound-stop", { detail: { source: "process" } }));
     }
   }
 
@@ -5151,7 +5011,6 @@
         if (!response.ok) throw new Error(`${response.status}: ${url}`);
         return response.arrayBuffer();
       })
-      // Старый Safari декодирует только с колбэками, новый — промисом; берём что ответит первым.
       .then((buffer) => new Promise((resolve, reject) => {
         const decoded = ctx.decodeAudioData(buffer, resolve, reject);
         if (decoded && decoded.then) decoded.then(resolve, reject);
@@ -5194,7 +5053,6 @@
     playBuffer(effectURL(name), gain, when);
   }
 
-  // Конец рассказа считаем по часам контекста, не по длительности сцены.
   function finishAt(time, token) {
     const check = () => {
       if (token !== soundTurn || soundState !== "on") return;
@@ -5228,7 +5086,6 @@
         ...phrases[name].map((scene) => loadBuffer(voiceURL(name, scene))),
         ...effects.map((effect) => loadBuffer(effectURL(effect))),
       ]);
-      // При быстрой смене дорожки не поднимаем громкость ещё гаснущих источников.
       const fading = Math.max(0, (fadeUntil - ctx.currentTime) * 1000);
       if (fading) await new Promise((resolve) => setTimeout(resolve, fading));
       if (token !== soundTurn || name !== track) return;
@@ -5256,9 +5113,8 @@
       return;
     }
     soundStatus("loading");
-    document.dispatchEvent(new CustomEvent("avelio:sound-start", { detail: { source: "process" } }));
+    document.dispatchEvent(new CustomEvent("germa:sound-start", { detail: { source: "process" } }));
     try {
-      // Создание, resume и пустой отсчёт остаются внутри настоящего жеста.
       if (!ctx) {
         const Audio = window.AudioContext || window.webkitAudioContext;
         if (!Audio) throw new Error("Web Audio недоступний");
@@ -5283,20 +5139,17 @@
   });
 
   const wait = (ms, action) => timers.push(setTimeout(action, ms));
-  // Следующую фразу не начинаем поверх предыдущей. Сцены 5 и 6 идут без ожидания.
   function waitNext(ms) {
     const next = (index + 1) % tracks[track].scenes.length;
     wait(ms, () => {
       const left = soundState === "on" && phrases[track].includes(next)
         ? (voiceEnd + .35 - ctx.currentTime) * 1000
         : 0;
-      // Ждём короткими шагами: выключили звук — запись идёт дальше сразу, а не после конца фразы.
       if (left > 0) wait(Math.min(left, 250), () => waitNext(0));
       else render(next);
     });
   }
 
-  // Отложенная подпись не теряется: остановка, новая сцена или нажатие человека ставят её сразу.
   const clear = () => {
     timers.forEach(clearTimeout);
     timers = [];
@@ -5310,7 +5163,6 @@
     void element.offsetWidth;
     element.classList.add(name);
   };
-  // Свои анимации — запущенные отсюда. Подъезд камеры и появление меток идут из CSS: после отмены они сами не вернутся.
   const css = (animation) => (window.CSSAnimation && animation instanceof CSSAnimation) || (window.CSSTransition && animation instanceof CSSTransition);
   const drop = (element) => {
     if (animates) element.getAnimations().forEach((animation) => { if (!css(animation)) animation.cancel(); });
@@ -5322,7 +5174,6 @@
       return false;
     }
   };
-  // Сразу, без переходов: кадр меняется, пока его не видно, или движение выключено.
   function snap(elements, change) {
     elements.forEach((element) => { element.style.transition = "none"; });
     change();
@@ -5330,26 +5181,21 @@
     elements.forEach((element) => { element.style.transition = ""; });
   }
 
-  // Центр элемента в координатах окна записи — туда летит курсор.
   function inScreen(element) {
     const box = element.getBoundingClientRect();
     const base = screen.getBoundingClientRect();
     return [box.left + box.width / 2 - base.left - screen.clientLeft, box.top + box.height / 2 - base.top - screen.clientTop];
   }
-  // Центр элемента в координатах кадра — из него раскрывается новый вид.
   function inView(element) {
     const box = element.getBoundingClientRect();
     const base = view.getBoundingClientRect();
     return [box.left + box.width / 2 - base.left, box.top + box.height / 2 - base.top];
   }
-  // Миниатюра — по её месту в разметке: при появлении у неё сдвиг, курсор и рамка его не повторяют.
   function thumbAt(i) {
     const item = thumbs()[i];
     return [item.offsetLeft + item.offsetWidth / 2, item.offsetTop + item.offsetHeight / 2];
   }
-  // От миниатюры вид раскрывается снизу кадра, по её середине.
   const fromThumb = (i) => [thumbAt(i)[0] - view.offsetLeft, view.offsetHeight];
-  // Точка нажатия в долях элемента: мышью и пальцем — где нажали, с клавиатуры — середина.
   function share(element, event) {
     const box = element.getBoundingClientRect();
     if (!event || !event.detail || !box.width) return [.5, .5];
@@ -5362,7 +5208,6 @@
   }
   const roomSpot = (room) => block.querySelector(`.p-map [data-room="${room}"]`);
 
-  // Куда летит курсор: на то, что он нажмёт, или рядом со следующим нажатием.
   function aim(scene) {
     if (scene.tap === "thumb") return thumbAt(scene.thumb);
     if (scene.tap === "room") return inScreen(roomSpot(scene.room));
@@ -5389,8 +5234,6 @@
     return null;
   }
 
-  // Мягкая дуга вверх, у бокового края — внутрь кадра. Разгон и торможение без рывков.
-  // Новый путь начинается от последней нарисованной точки, а не от прежней цели.
   function fly([x, y], instant) {
     let [x0, y0] = cursorAt;
     if (flight) {
@@ -5417,7 +5260,6 @@
     const bend = Math.min(.1 * length, 36);
     const cx = Math.min(screen.clientWidth - 8, Math.max(8, middle + nx * bend));
     const cy = Math.min(screen.clientHeight - 8, Math.max(8, (y0 + y) / 2 + ny * bend));
-    // Перелёт 800–2000 мс; расчёт по пику 1,875 × средней, ориентир — 0,42 px/мс.
     const ms = Math.min(2000, Math.max(800, 560 + 300 * Math.log2(1 + length / 60), Math.ceil(1.875 * length / .42)));
     const state = { x: x0, y: y0, start: null, id: 0 };
     flight = state;
@@ -5436,14 +5278,12 @@
     state.id = requestAnimationFrame(step);
     return ms;
   }
-  // Мягкое нажатие: сжатие до 0,86 и возврат за 460 мс.
   function press() {
     sfx("click", .55);
     if (moving()) cursor.animate({ scale: [1, .86, 1] }, { duration: 460, easing: "cubic-bezier(.45, 0, .55, 1)" });
     restart(cursor, "tap");
   }
 
-  // Рамка выбранной миниатюры переезжает к новой; видна, только когда сама миниатюра уже показана.
   function placeFrame(i, instant) {
     now.thumb = i;
     const item = thumbs()[i];
@@ -5459,7 +5299,6 @@
     }
   }
 
-  // По доле раскрытия находим время: подпись ждёт, пока картинка дойдёт до неё.
   function bezier(x1, y1, x2, y2) {
     const value = (t, a, b) => 3 * (1 - t) ** 2 * t * a + 3 * (1 - t) * t * t * b + t ** 3;
     return (f) => {
@@ -5485,7 +5324,6 @@
     return { left: box.left - base.left - 6, right: box.right - base.left + 6, top: box.top - base.top - 6, bottom: box.bottom - base.top + 6 };
   }
 
-  // Новый вид ложится поверх старого и раскрывается; старый снимаем, когда его уже не видно.
   function showPane(name, how, at, text) {
     if (name === now.pane) return 0;
     const from = now.pane && pane(now.pane);
@@ -5516,12 +5354,10 @@
     setTimeout(() => { if (token === turn) tidy(); }, ms);
     return caption;
   }
-  // Круг из точки нажатия до дальнего угла кадра; новый вид при этом подходит ближе, старый отходит.
   function reveal(to, from, [x, y], text) {
     const w = view.offsetWidth;
     const h = view.offsetHeight;
     const grow = to.dataset.pane !== "iso";
-    // Центр круга там, где точка нажатия окажется в первом кадре увеличенного слоя.
     const k = grow ? 1.12 : 1;
     const cx = w / 2 + (x - w / 2) / k;
     const cy = h / 2 + (y - h / 2) / k;
@@ -5533,7 +5369,6 @@
     from.animate({ transform: "scale(.94)" }, { duration: 1600, easing: soft, fill: "forwards" });
     return [1600, chipTime(Math.min(1, d / r)) * 1000 + 60];
   }
-  // Наезд: вид сверху увеличивается в точку комнаты и тает, комната под ним встаёт из приближения в той же точке.
   function dive(to, from, [x, y]) {
     from.style.zIndex = ++layer;
     from.style.transformOrigin = `${x}px ${y}px`;
@@ -5542,7 +5377,6 @@
     from.animate({ transform: ["none", "scale(2.6)"], opacity: [1, 0] }, { duration: 1100, easing: inOut, fill: "forwards" });
     return [1600, chipTime(.65) * 1100];
   }
-  // Шторка: мебель ложится на присланный чертёж слева направо, по краю идёт линия.
   function wipe(to, text) {
     const f = chipBox(text).right / view.offsetWidth;
     to.animate({ clipPath: ["inset(0 100% 0 0)", "inset(0 0% 0 0)"] }, { duration: 1600, easing: inOut });
@@ -5560,8 +5394,6 @@
     sweep.animate({ opacity: [0, 1, 1, 0], offset: [0, .08, .9, 1] }, { duration: ms });
   }
 
-  // Диван меняется кругом из точки нажатия, по силуэту нового загорается и гаснет контур.
-  // Назад к дивану с картинки (PL-028, своего слоя у него нет) — нынешний слой сжимается в ту же точку.
   function showSofa(code, how, at) {
     if (code === now.sofa) return;
     const pieces = [...block.querySelectorAll(".p-piece")];
@@ -5613,7 +5445,6 @@
     if (!quiet && moving()) restart(chip, "bump");
   }
 
-  // Ремонт уже есть: рамка вокруг места и наезд, потом наш показ шторкой. Метка на фото ведёт по кругу.
   function showShot(scene, how) {
     now.shot = tracks.photo.scenes.indexOf(scene);
     const zoom = Boolean(scene.zoom);
@@ -5651,14 +5482,12 @@
     if (after.classList.contains("on") === on) return;
     after.classList.toggle("on", on);
     if (!on || !moving()) return;
-    // Линия идёт по краю нашего показа: при наезде он увеличен в 1,4706 раза и сдвинут на 0,4706 ширины.
     const w = view.offsetWidth;
     sweepLine(cam.classList.contains("crop") ? -.4706 * w : 0, w, 1300, true);
   }
 
   function act(scene, { how, at, hand = false } = {}) {
     const cut = how === "cut";
-    // Звуки относятся к действию, а не к подготовке скрытых слоёв.
     if (!cut && !hand && moving()) {
       if (scene.pane !== now.pane) {
         if (how === "wipe") sfx("slide", .5);
@@ -5681,7 +5510,6 @@
       });
     } else setChip(scene.chip, cut);
     if (scene.pane === "room") showShot(scene, how);
-    // В записи диван возвращается сам, когда гостиную уже не видно. Выбранный человеком остаётся.
     const code = scene.sofa || "PL-028";
     if (!hand && (scene.pane === "living" || cut)) showSofa(code, cut ? "cut" : scene.tap === "sofa" ? "tap" : "quiet", at);
     else if (!hand && code !== now.sofa) wait(1300, () => showSofa(code, "quiet"));
@@ -5732,11 +5560,9 @@
     }
     if (scene.tap) {
       const ms = fly(aim(scene));
-      // После перелёта ждём 300 мс; без перелёта — столько же.
       wait(ms + 300, () => {
         press();
         go();
-        // От нажатия до следующей сцены — scene.ms − 800, но не меньше 1600 мс.
         waitNext(Math.max(1600, scene.ms - 800));
       });
     } else {
@@ -5756,12 +5582,10 @@
     send.textContent = label;
     thumbs().forEach((item) => item.classList.remove("shown", "on"));
     placeFrame(0, true);
-    // Фото комнаты сейчас не видно: возвращаем его к началу без движения.
     if (name === "photo") showShot(tracks.photo.scenes[0], "cut");
   }
   const first = () => (reduceMotion.matches ? tracks[track].scenes.length - 1 : 0);
 
-  // Сцена записи, которая совпадает с экраном: вид, диван в гостиной, наезд и показ на фото.
   function match() {
     if (track === "photo") return now.shot;
     const scenes = tracks.plan.scenes;
@@ -5770,7 +5594,6 @@
     const found = (best.length ? best : same).pop();
     return found === undefined ? index : found;
   }
-  // Нажал человек: запись встаёт, курсор прячется, видны все миниатюры.
   function hand() {
     silence();
     manual = true;
@@ -5785,7 +5608,6 @@
     steps(scenes, scene, true);
     act(scene, { how, at, hand: true });
   }
-  // Через 8 с без касаний запись идёт дальше. Пока мышь в окне, фокус с клавиатуры внутри или открыт план — ждём.
   function rest() {
     clearTimeout(idle);
     if (!manual) return;
@@ -5815,7 +5637,7 @@
     render(first(), reduceMotion.matches);
     if (retell && !reduceMotion.matches) {
       soundStatus("loading");
-      document.dispatchEvent(new CustomEvent("avelio:sound-start", { detail: { source: "process" } }));
+      document.dispatchEvent(new CustomEvent("germa:sound-start", { detail: { source: "process" } }));
       void startStory();
     }
   }));
@@ -5824,7 +5646,6 @@
     calm();
     render(Number(button.dataset.scene), reduceMotion.matches);
   }));
-  // Миниатюра — вид кругом от неё; «Чертёж» — сначала пустой чертёж, потом мебель шторкой.
   block.querySelectorAll(".p-thumbs button").forEach((button) => button.addEventListener("click", () => {
     const scenes = tracks[track].scenes;
     const at = fromThumb(thumbs().indexOf(button.parentElement));
@@ -5859,16 +5680,13 @@
     handAct(next);
   });
 
-  // Любое нажатие в записи, кроме её звука, отдаёт звук человеку.
   screen.addEventListener("click", (event) => {
     if (!soundButton.contains(event.target)) silence();
   }, true);
-  document.addEventListener("avelio:sound-start", (event) => {
+  document.addEventListener("germa:sound-start", (event) => {
     if (event.detail && typeof event.detail.source === "string" && event.detail.source !== "process") silence();
   });
 
-  // Фото ждём целиком, чтобы запись не началась с недогруженного кадра. Скрытые слои браузер сам
-  // не грузит, поэтому загрузку включаем здесь; контуры и фото диванов для карточки — тоже.
   function prepare() {
     preparing ||= Promise.all([
       ...screen.querySelectorAll("img"),
@@ -5883,7 +5701,6 @@
     if (!playing()) return clear();
     prepare().then(() => {
       if (!playing()) return;
-      // Нажатие этой сцены уже было — запись идёт со следующей.
       const scenes = tracks[track].scenes;
       render(acted === index && scenes[index].tap ? (index + 1) % scenes.length : index);
     });
@@ -5891,7 +5708,6 @@
 
   render(first(), true);
   if (!("IntersectionObserver" in window)) return;
-  // Окно поднимается из глубины, когда до него докрутили, — если при загрузке оно ниже экрана.
   if (moving() && screen.getBoundingClientRect().top > innerHeight) {
     block.classList.add("pre");
     const rise = new IntersectionObserver(([entry]) => {
@@ -5902,12 +5718,10 @@
     rise.observe(screen);
   }
   const near = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) prepare(); }, { rootMargin: "600px 0px" });
-  // Пока сцена основателей не готова, страница короче и блок кажется близким — ждём её.
-  (window.avelioAfterScene || ((run) => run()))(() => near.observe(screen));
+  (window.germaAfterScene || ((run) => run()))(() => near.observe(screen));
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     if (!visible && (soundState === "on" || soundState === "loading")) silence();
-    // Ушёл блок с экрана — ручной режим сброшен: вернутся — запись идёт дальше с того, что на экране.
     if (!visible && manual) {
       calm();
       index = (match() + 1) % tracks[track].scenes.length;
@@ -5937,7 +5751,6 @@
     rest();
   });
   screen.addEventListener("keydown", rest);
-  // Высота окна на телефоне меняется при прокрутке (строка адреса) — курсор и рамку двигаем только при смене ширины.
   addEventListener("resize", () => {
     if (innerWidth === width) return;
     width = innerWidth;
@@ -5949,7 +5762,6 @@
 (() => {
   "use strict";
 
-  // От снимка до адреса: без голоса 30 секунд записи, 4 секунды паузы; движения живут на общих часах.
   const block = document.getElementById("f-order");
   if (!block) return;
   const phone = block.querySelector(".o-phone");
@@ -5977,8 +5789,6 @@
   const versions = new WeakMap();
   const voiceCache = new Map();
 
-  // PCM WAV: mono, 8000 Гц, 8 бит, 400 отсчётов тишины (0,05 с).
-  // Единственное исключение из blob-src — встроенная тишина для разрешения звука жестом.
   const silenceURL = "data:audio/wav;base64," + btoa(
     "RIFF\xb4\x01\x00\x00WAVEfmt \x10\x00\x00\x00"
     + "\x01\x00\x01\x00\x40\x1f\x00\x00\x40\x1f\x00\x00"
@@ -6024,7 +5834,6 @@
   const cancel = (element, subtree = false) => {
     if (capable) {
       element.getAnimations({ subtree }).forEach((run) => {
-        // Очистка истории не отменяет CSS-индикатор включённого голоса.
         if (!run.effect?.target?.closest(".o-voice-toggle")) run.cancel();
       });
     }
@@ -6061,8 +5870,6 @@
       const entry = { promise: null, url: "" };
       voiceCache.set(to, entry);
       entry.promise = previous.then(() => fetchVoice(to, entry));
-      // Даже окончательный сбой одной фразы не отменяет очередь остальных.
-      // Отклонённый promise остаётся в кэше; выключает голос только текущий слушатель.
       previous = entry.promise.catch(() => {});
     }
   }
@@ -6077,15 +5884,12 @@
   }
 
   function pauseVoice() {
-    // Отклонение старого play() после pause()/смены src не относится к новой фразе.
     playVersion++;
     playPending = false;
     audio.pause();
-    // Тишину не возобновляем при возвращении на экран.
     finishUnlock();
   }
 
-  // Голос включён, но молчит за экраном или в скрытой вкладке: ролик первого экрана он не держит.
   let voiceAway = false;
 
   function stopVoice() {
@@ -6101,7 +5905,7 @@
     voiceState(false);
     pauseVoice();
     if (wasOn) {
-      document.dispatchEvent(new CustomEvent("avelio:sound-stop", { detail: { source: "order" } }));
+      document.dispatchEvent(new CustomEvent("germa:sound-stop", { detail: { source: "order" } }));
     }
     audio.dataset.phrase = "";
     if (stillMode()) still();
@@ -6146,7 +5950,6 @@
       const result = audio.play();
       if (result && typeof result.then === "function") {
         result.catch(() => {
-          // Запрет или прерывание тишины не выключает голос.
           if (version === playVersion) finishUnlock();
         });
       }
@@ -6178,11 +5981,8 @@
     };
 
     if (entry.url) {
-      // Готовая первая фраза запускается синхронно в обработчике клика.
       apply(entry.url, voiceGesture);
     } else {
-      // play() тишины тоже вызывается синхронно в клике, на том же audio.
-      // Быстрый fetch не должен заменить её раньше, чем она отыграет.
       const unlocked = voiceGesture ? unlockVoice() : Promise.resolve();
       Promise.all([entry.promise, unlocked]).then(([url]) => {
         apply(url);
@@ -6218,12 +6018,10 @@
     }
     const action = voiceWait;
     voiceWait = null;
-    // Это те же часы plan/sync: 350 мс не расходуются вне экрана.
     if (action) plan(action, 350);
     if (to === stops.length - 1) stopVoice();
   }
 
-  // У одного свойства — одна дорожка, в том числе при нескольких интервалах.
   function motion(part, property, values, times, curves = soft) {
     return { part, property, values, times, curves };
   }
@@ -6322,7 +6120,6 @@
 
   function animate(element, frames, options) {
     const run = element.animate(frames, { fill: "both", ...options });
-    // У отменяемых анимаций не оставляем отклонённых Promise.
     run.finished.catch(() => {});
     if (!running()) run.pause();
     return run;
@@ -6336,7 +6133,6 @@
     });
   }
 
-  // Единственный конечный кадр: берётся из тех же дорожек, что и движение.
   function finishCard(card) {
     versions.set(card, (versions.get(card) || 0) + 1);
     cancel(card, true);
@@ -6369,7 +6165,6 @@
     }, () => {});
   }
 
-  // Часы останавливаются одновременно с WAAPI и голосом, включая отложенные движения.
   function sync() {
     const active = running();
     if (capable) {
@@ -6393,7 +6188,7 @@
     }
     if (voiceOn && voiceRunning() === voiceAway) {
       voiceAway = !voiceAway;
-      document.dispatchEvent(new CustomEvent(voiceAway ? "avelio:sound-stop" : "avelio:sound-start", { detail: { source: "order" } }));
+      document.dispatchEvent(new CustomEvent(voiceAway ? "germa:sound-stop" : "germa:sound-start", { detail: { source: "order" } }));
     }
     if (voiceOn) {
       if (!voiceRunning()) {
@@ -6470,7 +6265,6 @@
   }
 
   function enter(item) {
-    // Сначала сюжет карточки: initialCard отменяет анимации всего пузыря, вход идёт после.
     if (item.dataset.card) playCard(item);
     animate(item, [
       { opacity: 0, transform: "translateY(8px)" },
@@ -6538,7 +6332,6 @@
   function begin(fadeIn = false) {
     clearAll();
     cards.forEach(initialCard);
-    // Снятие hidden у заявки также отмечает начало нового круга.
     items.forEach((item) => { item.hidden = true; });
     step = 0;
     started = true;
@@ -6585,7 +6378,7 @@
       stopVoice();
       return;
     }
-    document.dispatchEvent(new CustomEvent("avelio:sound-start", { detail: { source: "order" } }));
+    document.dispatchEvent(new CustomEvent("germa:sound-start", { detail: { source: "order" } }));
     loadVoices();
     voiceState(true, true);
     voiceGesture = true;
@@ -6600,7 +6393,7 @@
       voiceGesture = false;
     }
   });
-  document.addEventListener("avelio:sound-start", (event) => {
+  document.addEventListener("germa:sound-start", (event) => {
     if (voiceOn && event.detail && typeof event.detail.source === "string" && event.detail.source !== "order") stopVoice();
   });
   audio.addEventListener("playing", () => {
@@ -6644,7 +6437,6 @@
       img.src = img.dataset.src;
       img.removeAttribute("data-src");
     });
-    // Фото на карточках svg — тоже только здесь, не при разборе страницы.
     track.querySelectorAll("image[data-href]").forEach((image) => {
       image.setAttribute("href", image.dataset.href);
       image.removeAttribute("data-href");
@@ -6656,11 +6448,9 @@
       if (!entries.some((entry) => entry.isIntersecting)) return;
       near.disconnect();
       loadPhotos();
-      // Сеть разрешена заранее; воспроизведение — только после нажатия.
       loadVoices();
     }, { rootMargin: "800px 0px" });
-    // Пока сцена основателей не готова, страница короче и блок кажется близким — ждём её.
-    (window.avelioAfterScene || ((run) => run()))(() => near.observe(phone));
+    (window.germaAfterScene || ((run) => run()))(() => near.observe(phone));
     new IntersectionObserver(([entry]) => {
       visible = entry.intersectionRatio >= .35;
       if (visible && !started && !stillMode()) begin();
@@ -6669,7 +6459,6 @@
   } else {
     loadPhotos();
     loadVoices();
-    // Без IntersectionObserver остаётся статичный режим, но голос тоже учитывает экран.
     const visibility = () => {
       const rect = phone.getBoundingClientRect();
       const width = Math.max(0, Math.min(rect.right, innerWidth) - Math.max(rect.left, 0));
@@ -6682,10 +6471,7 @@
     visibility();
   }
 
-  // Медленная сеть (github.io из Китая ~10 КБ/с): голос качается по одной фразе
-  // вскоре после открытия страницы, а не у самого блока, — к нажатию 01 уже готова.
-  // Но после сцены основателей (avelioAfterScene): она на первом экране и не делит с голосом канал.
-  (window.avelioAfterScene || ((run) => run()))(() => {
+  (window.germaAfterScene || ((run) => run()))(() => {
     if (typeof requestIdleCallback === "function") requestIdleCallback(loadVoices, { timeout: 2000 });
     else setTimeout(loadVoices, 1000);
   });
@@ -6754,7 +6540,6 @@
   }
 
   function preload() {
-    // Сначала текущая пара; остальные кадры не блокируют её отрисовку.
     const initial = Promise.all([ready(before), ready(images.get(shown))]);
     initial.then(() => {
       images.forEach(img => { ready(img).catch(() => {}); });
@@ -6795,7 +6580,6 @@
     buttons.forEach(button => {
       button.setAttribute('aria-pressed', String(button.dataset.preset === code));
     });
-    // Под ползунком — настоящие вещи выбранного подбора.
     section.querySelectorAll('.exa-products-set').forEach(set => {
       set.hidden = set.dataset.preset !== code;
     });
@@ -6803,7 +6587,6 @@
   }
 
   function showFlat(code) {
-    // Назначение уже декодировано; показываем его до удаления реек.
     images.get(code).hidden = false;
     images.forEach((img, key) => {
       if (key !== code) img.hidden = true;
@@ -6812,8 +6595,6 @@
     status.textContent = `Добірка ${buttons.findIndex(b => b.dataset.preset === code) + 1} з 3`;
   }
 
-  /* Одноразовая подсказка: WAAPI двигает маску, линию и ручку.
-     rAF только считывает фактическую координату для aria и отмены. */
   let hintUsed = reduced.matches;
   let hint = null;
   let visibility = 0;
@@ -6880,7 +6661,6 @@
         if (hint === run) stopHint(true);
       });
     } catch {
-      // Без готовой пары подсказку не показываем; существующий кадр сохраняется.
     } finally {
       hintReadinessPending = false;
     }
@@ -6892,8 +6672,7 @@
       preloadObserver.disconnect();
       preload().catch(() => {});
     }, { rootMargin: '900px 0px' });
-    // Пока сцена основателей не готова, страница короче и блок кажется близким — ждём её.
-    (window.avelioAfterScene || (run => run()))(() => preloadObserver.observe(section));
+    (window.germaAfterScene || (run => run()))(() => preloadObserver.observe(section));
 
     const visibilityObserver = new IntersectionObserver(entries => {
       const entry = entries[entries.length - 1];
@@ -6903,12 +6682,10 @@
     }, { threshold: [0, .6] });
     visibilityObserver.observe(photo);
   } else {
-    // Без наблюдения нельзя надёжно подтвердить порог видимости.
     hintUsed = true;
     preload().catch(() => {});
   }
 
-  /* Pointer Events: захват касания только после определения горизонтального жеста. */
   photo.addEventListener('pointerdown', event => {
     if (!event.isPrimary || event.button !== 0 || gesture) return;
     stopHint();
@@ -6969,7 +6746,6 @@
   photo.addEventListener('pointerup', event => endGesture(event, false));
   photo.addEventListener('pointercancel', event => endGesture(event, true));
   photo.addEventListener('lostpointercapture', event => {
-    // Касание сначала само захвачено ручкой; её lostpointercapture всплывает сюда при переносе захвата на фото.
     if (event.target === photo && gesture && gesture.id === event.pointerId) gesture = null;
   });
   photo.addEventListener('dragstart', event => event.preventDefault());
@@ -6991,7 +6767,6 @@
     else setPosition(position + deltas[event.key]);
   });
 
-  /* Рейки используют общее кадрирование исходника, а не cover каждой полосы. */
   function makeNode(className, parent) {
     const node = document.createElement('div');
     node.className = className;
@@ -7016,7 +6791,6 @@
     const newImage = images.get(code);
     const scene = makeNode('exa-slats', after);
 
-    // Общие округлённые границы, а не независимо округлённые ширины.
     const boundaries = Array.from({ length: count + 1 }, (_, i) => Math.round(i * width / count));
     boundaries[count] = width;
     const centers = boundaries.slice(0, -1).map((left, i) => (left + boundaries[i + 1]) / 2);
@@ -7098,15 +6872,12 @@
         try {
           await Promise.all([ready(images.get(shown)), ready(images.get(request.code))]);
         } catch {
-          // Старый кадр и выбранное состояние остаются; повторный клик повторит загрузку.
           continue;
         }
 
-        // Пока не начался поворот, достаточно подготовить последнюю запрошенную цель.
         if (pending) continue;
 
         await transitionTo(request.code, request.origin);
-        // Между двумя переворотами обязательно есть граница кадров.
         await nextFrame();
       }
     } finally {
@@ -7125,7 +6896,6 @@
       stopHint();
       const code = button.dataset.preset;
 
-      // Возврат к цели текущего перехода отменяет отложенный выбор: побеждает последнее нажатие.
       if (busy && code === target) {
         pending = null;
         return;
@@ -7187,7 +6957,6 @@
 
   if (document.fonts) {
     document.fonts.ready.then(moveIndicator).catch(() => {});
-    // Шрифт приходит после ready (таблица Google не держит отрисовку) — перемерить ещё раз.
     document.fonts.addEventListener('loadingdone', () => moveIndicator());
   }
 })();
@@ -7242,7 +7011,6 @@
     let lastHeight = 0;
 
     function ready(img) {
-      // Скрытый lazy-слой иначе может никогда не начать загрузку.
       img.loading = 'eager';
       if (!decoded.has(img)) {
         const promise = img.decode().then(() => {
@@ -7396,11 +7164,6 @@
       }
     }
 
-    /*
-     * pathLength + non-scaling-stroke не используются вместе для dash-анимации.
-     * Неизменённые исходные пути рисуют видимый штрих постоянной толщины.
-     * Их точные копии в масках рисуются с pathLength=1, но без vector-effect.
-     */
     function startEntry() {
       if (entryUsed || !imageReady || !sceneIntersecting || entryFrame !== null) return;
       if (
@@ -7501,7 +7264,6 @@
         node.removeAttribute('tabindex');
       }
       copy.querySelectorAll('img').forEach(img => { img.alt = ''; });
-      // Вход к этому моменту уже завершён; SVG не нужен и не копирует mask IDs.
       copy.querySelectorAll('svg').forEach(svg => svg.remove());
       scene.append(copy);
       const copiedScroller = copy.querySelector('.exa-plan-scroll');
@@ -7570,11 +7332,9 @@
           try {
             await ready(images[index]);
           } catch {
-            // Сохраняем предыдущую панель; повторное нажатие повторит decode.
             continue;
           }
 
-          // Пока кадр готовился, пользователь мог выбрать другую цель.
           if (pending !== null) continue;
           await transitionTo(index);
           await frame();
@@ -7587,7 +7347,6 @@
     function request(index) {
       finishEntry();
       pending = index;
-      // Подготовка последней цели начинается сразу, даже во время текущей смены.
       ready(images[index]).catch(() => {});
       void drain();
     }
@@ -7697,19 +7456,15 @@
       finishEntry();
     }
 
-    // План грузится после сцены основателей (или когда до него долистали), не вместе с ней.
-    (window.avelioAfterScene || (run => run()))(() => ready(volume).then(() => {
+    (window.germaAfterScene || (run => run()))(() => ready(volume).then(() => {
       imageReady = true;
       startEntry();
-      // Остальные файлы не задерживают подготовку первого кадра.
       requestAnimationFrame(() => {
         images.forEach(img => {
           if (img !== volume) ready(img).catch(() => {});
         });
       });
     }).catch(() => {
-      // При ошибке нового рендера остаётся контур, а вкладки продолжают работать.
-      // Старого диагонального рендера в качестве подмены здесь нет.
     }));
 
     if ('ResizeObserver' in window) {

@@ -1,18 +1,8 @@
-/*
-  Каталог Avelio. Данные и фото — те же, что в мини-приложении бота
-  (репозиторий avelio-catalog на GitHub Pages, отдаёт их с CORS *).
-
-  Адрес хранит раздел, фильтры и открытую вещь:
-    ?s=<раздел>&t=<тип>&w=<от>-<до>&size=1&q=<поиск>&sort=wa|wd&item=<код>
-  Фильтры меняют адрес без новой записи истории (replaceState), карточка
-  товара — новой записью (pushState). Поэтому «Назад» из карточки
-  возвращает в список на то же место, а из списка — туда, откуда пришли.
-*/
 (() => {
   "use strict";
 
-  const SOURCE = "https://ishankulovamin4-max.github.io/avelio-catalog/";
-  const BOT = "https://t.me/avelio_premium_bot?start=";
+  const SOURCE = "https://ishankulovamin4-max.github.io/germa-catalog/";
+  const BOT = "https://t.me/germa_mebel_bot?start=";
   const PAGE = 24;
   const CODE = /^[A-Z]+-\d+$/;
   const SORTS = ["", "wa", "wd"];
@@ -70,17 +60,16 @@
     return many;
   }
 
-  const models = n => `${n} ${plural(n, "модель", "модели", "моделей")}`;
+  const models = n => `${n} ${plural(n, "модель", "моделі", "моделей")}`;
 
   function normalize(text) {
     return String(text || "")
       .toLowerCase()
-      .replace(/ё/g, "е")
-      .replace(/[^a-zа-я0-9]+/g, " ")
+      .replace(/ґ/g, "г")
+      .replace(/[^a-zа-яіїєґ0-9]+/g, " ")
       .trim();
   }
 
-  // «Журнальный стол 102 × 120 × 30; …» → «Журнальный стол»
   function typeOf(name) {
     const head = name.split(/\d/)[0].replace(/[\s,;:–—-]+$/u, "").trim();
     return head || name;
@@ -91,7 +80,6 @@
     return match ? Number.parseFloat(match[1].replace(",", ".")) : null;
   }
 
-  /* ---------- данные ---------- */
 
   function prepare(json) {
     const items = json && typeof json.items === "object" && json.items ? json.items : {};
@@ -147,7 +135,6 @@
     return { sections, byId: new Map(sections.map(section => [section.id, section])), sectionOf, order, info };
   }
 
-  // Четыре диапазона ширины по четвертям раздела, границы круглые.
   function buckets(widths) {
     const list = widths.filter(width => width !== null && width > 0).sort((a, b) => a - b);
     if (list.length < 12) return [];
@@ -172,7 +159,7 @@
       label: range.from === null
         ? `до ${range.to} см`
         : range.to === null
-          ? `от ${range.from} см`
+          ? `від ${range.from} см`
           : `${range.from}–${range.to} см`
     }));
   }
@@ -183,7 +170,6 @@
   const thumbUrl = it => `${SOURCE}img/t/${it.code}.webp?v=${encodeURIComponent(it.v)}`;
   const photoUrl = (it, n) => `${SOURCE}img/p/${it.code}/${n}.webp?v=${encodeURIComponent(it.v)}`;
 
-  /* ---------- адрес ---------- */
 
   function readUrl() {
     const params = new URLSearchParams(location.search);
@@ -231,11 +217,9 @@
     try {
       history.replaceState({ ...(history.state || {}), listScroll: window.scrollY, listShown: shown }, "", location.href);
     } catch {
-      // Ограничение частоты replaceState в Safari не должно ломать переход.
     }
   }
 
-  /* ---------- фильтры ---------- */
 
   function filter() {
     const section = state.s ? data.byId.get(state.s) : null;
@@ -282,7 +266,7 @@
 
   function buildSections() {
     view.sections.textContent = "";
-    const all = chip("Все", data.order.length, () => setFilters({ s: "", t: "", w: "" }));
+    const all = chip("Всі", data.order.length, () => setFilters({ s: "", t: "", w: "" }));
     all.dataset.id = "";
     view.sections.append(all);
     for (const section of data.sections) {
@@ -298,7 +282,7 @@
     view.types.textContent = "";
     view.types.hidden = !section || section.types.length < 2;
     if (!view.types.hidden) {
-      const all = chip("Все типы", undefined, () => setFilters({ t: "" }));
+      const all = chip("Всі типи", undefined, () => setFilters({ t: "" }));
       all.dataset.type = "";
       view.types.append(all);
       for (const type of section.types) {
@@ -312,7 +296,7 @@
     view.width.textContent = "";
     view.widthBox.hidden = !section || !section.buckets.length;
     if (!view.widthBox.hidden) {
-      view.width.append(new Option("Любая ширина", ""));
+      view.width.append(new Option("Будь-яка ширина", ""));
       for (const range of section.buckets) view.width.append(new Option(range.label, range.key));
     }
   }
@@ -345,22 +329,19 @@
     if (!keepScroll) toResults();
   }
 
-  // После смены фильтра список начинается сверху, если человек уже пролистал ниже.
   function toResults() {
     const bar = view.top.getBoundingClientRect().height;
     const top = view.found.parentElement.getBoundingClientRect().top;
     if (top < bar) window.scrollTo({ top: Math.max(0, window.scrollY + top - bar - 8), behavior: "auto" });
   }
 
-  /* ---------- список ---------- */
 
   function missing(code) {
     const node = el("div", "thumb-missing");
-    node.append(el("span", "", "Фото недоступно"), el("small", "", code));
+    node.append(el("span", "", "Фото недоступне"), el("small", "", code));
     return node;
   }
 
-  // Широкое фото — как в мини-приложении: вписано целиком, сверху и снизу цвет его краёв.
   function edges(frame, image) {
     try {
       const width = image.naturalWidth;
@@ -388,7 +369,6 @@
         frame.style.setProperty(row === 0 ? "--thumb-edge-top" : "--thumb-edge-bottom", `rgb(${color.join(" ")})`);
       }
     } catch {
-      // Без canvas фото всё равно показывается, на светлой подложке.
     }
   }
 
@@ -432,7 +412,7 @@
     const text = el("div", "tile-text");
     text.append(
       el("h3", "tile-name", it.name),
-      el("p", "tile-size", it.size || "Размер по запросу"),
+      el("p", "tile-size", it.size || "Розмір на запит"),
       el("p", "tile-code", code)
     );
     link.append(thumb(it), text);
@@ -445,7 +425,7 @@
     shown = 0;
     view.grid.textContent = "";
     view.found.textContent = filtered.length ? models(filtered.length) : "";
-    view.status.textContent = filtered.length ? "" : "Ничего не нашли. Измените поиск или фильтры.";
+    view.status.textContent = filtered.length ? "" : "Нічого не знайшли. Змініть пошук або фільтри.";
     showMore();
   }
 
@@ -466,19 +446,16 @@
     while (shown < Math.min(count, filtered.length)) showMore();
   }
 
-  // Подгрузка по прокрутке: кнопка «Показать ещё» остаётся запасным путём.
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(entries => {
       if (!entries.some(entry => entry.isIntersecting) || view.more.hidden || cardCode) return;
       showMore();
-      // Новое наблюдение даёт свежий ответ, если кнопка всё ещё близко.
       observer.unobserve(view.more);
       requestAnimationFrame(() => observer.observe(view.more));
     }, { rootMargin: "0px 0px 900px 0px" });
     observer.observe(view.more);
   }
 
-  /* ---------- карточка товара ---------- */
 
   function fact(term, value) {
     const row = el("div");
@@ -504,7 +481,7 @@
     for (let n = 1; n <= count; n += 1) {
       const slide = el("div", "gallery-slide");
       const image = new Image();
-      image.alt = count > 1 ? `${it.name} ${it.code}, фото ${n} из ${count}` : `${it.name} ${it.code}`;
+      image.alt = count > 1 ? `${it.name} ${it.code}, фото ${n} з ${count}` : `${it.name} ${it.code}`;
       image.decoding = "async";
       if (n > 2) image.loading = "lazy";
       image.addEventListener("load", () => slide.classList.add("is-loaded"), { once: true });
@@ -523,10 +500,10 @@
       counter.setAttribute("aria-hidden", "true");
       const prev = el("button", "gallery-arrow gallery-prev", "←");
       prev.type = "button";
-      prev.setAttribute("aria-label", "Предыдущее фото");
+      prev.setAttribute("aria-label", "Попереднє фото");
       const next = el("button", "gallery-arrow gallery-next", "→");
       next.type = "button";
-      next.setAttribute("aria-label", "Следующее фото");
+      next.setAttribute("aria-label", "Наступне фото");
       box.append(counter, prev, next);
 
       let index = 0;
@@ -566,14 +543,14 @@
     box.append(title);
 
     const facts = el("dl", "card-facts");
-    facts.append(fact("Размер", it.size || "По запросу"), fact("Код модели", it.code));
+    facts.append(fact("Розмір", it.size || "На запит"), fact("Код моделі", it.code));
     box.append(facts);
     if (it.desc) box.append(el("p", "card-desc", it.desc));
 
     const actions = el("div", "card-actions");
-    const tryOn = el("a", "btn btn-main", "Примерить в моей комнате");
+    const tryOn = el("a", "btn btn-main", "Приміряти в моїй кімнаті");
     tryOn.href = `../?pick=${encodeURIComponent(it.code)}#send`;
-    const price = el("a", "btn btn-line", "Узнать цену в Telegram");
+    const price = el("a", "btn btn-line", "Дізнатися ціну в Telegram");
     price.href = `${BOT}price_${it.code}`;
     price.target = "_blank";
     price.rel = "noopener";
@@ -591,7 +568,7 @@
       picks.push(section.codes[(at + step) % section.codes.length]);
     }
     const box = el("section", "related");
-    box.append(el("h2", "", `Ещё в разделе «${section.name}»`));
+    box.append(el("h2", "", `Ще в розділі «${section.name}»`));
     const grid = el("ul", "grid");
     for (const code of picks) grid.append(tile(code));
     box.append(grid);
@@ -612,7 +589,7 @@
     if (!it) return;
     if (push) {
       saveListPlace();
-      history.pushState({ avelioCard: code, fromList: true }, "", urlFor(state, code));
+      history.pushState({ germaCard: code, fromList: true }, "", urlFor(state, code));
     }
     if (!cardCode) returnCode = code;
     if (cardCode === code && !view.card.hidden) return;
@@ -628,7 +605,7 @@
     setInert(true);
     view.card.scrollTop = 0;
     view.backText.textContent = history.state && history.state.fromList ? "Назад" : "Весь каталог";
-    document.title = `${it.name} ${it.code} — каталог Avelio`;
+    document.title = `${it.name} ${it.code} — каталог Germa`;
     view.back.focus({ preventScroll: true });
   }
 
@@ -646,8 +623,6 @@
     if (link) link.focus({ preventScroll: true });
   }
 
-  // «← Назад» в карточке: если пришли из списка — шаг назад по истории,
-  // если открыли ссылку на вещь сразу — список её раздела на месте карточки.
   function leaveCard() {
     if (history.state && history.state.fromList) {
       history.back();
@@ -679,7 +654,6 @@
     if (Math.abs(window.scrollY - saved.listScroll) > 2) window.scrollTo(0, saved.listScroll);
   }
 
-  /* ---------- события ---------- */
 
   view.grid.addEventListener("click", onTileClick);
   view.cardBody.addEventListener("click", onTileClick);
@@ -727,10 +701,9 @@
 
   window.addEventListener("pagehide", saveListPlace);
 
-  /* ---------- запуск ---------- */
 
   async function start() {
-    view.status.textContent = "Загружаем каталог…";
+    view.status.textContent = "Завантажуємо каталог…";
     try {
       const response = await fetch(`${SOURCE}data/catalog.json`, { mode: "cors" });
       if (!response.ok) throw new Error(String(response.status));
@@ -738,8 +711,8 @@
       if (!data.order.length) throw new Error("empty");
     } catch {
       data = null;
-      view.status.textContent = "Каталог не загрузился. Проверьте интернет и попробуйте ещё раз.";
-      const retry = el("button", "", "Повторить");
+      view.status.textContent = "Каталог не завантажився. Перевірте інтернет і спробуйте ще раз.";
+      const retry = el("button", "", "Повторити");
       retry.type = "button";
       retry.addEventListener("click", start, { once: true });
       view.status.append(el("br"), retry);
@@ -749,7 +722,6 @@
     view.total.textContent = models(data.order.length);
     const { filters, item } = readUrl();
     Object.assign(state, filters);
-    // Ссылка прямо на вещь: под карточкой — её раздел.
     if (item && !state.s && !(history.state && history.state.fromList)) state.s = data.sectionOf.get(item) || "";
     history.replaceState(history.state, "", urlFor(state, item));
 

@@ -1,7 +1,3 @@
-/* Рейки: смена мебели прямо на картинках комнат. Перенесено из пробы swap/demo (FX.slats, табличка, барабан).
-   Данные — swap/data.json (swap/layers/page_data.py build): слоты с вариантами, слои каждой картинки по глубине,
-   места табличек, группы пересекающихся слотов. Выбор слота один на всю квартиру: сменили диван на одной
-   картинке — он меняется на всех, где есть его куски. Пока в группе всё по умолчанию, видна исходная картинка. */
 (() => {
     const root = document.querySelector(".apartment");
     if (!root || !window.fetch) return;
@@ -11,7 +7,7 @@
         || CSS.supports("-webkit-mask-image", "linear-gradient(#000,#000)");
     const rich = Boolean(CSS.registerProperty) && hasMask;
     const link = document.createElement("a");
-    const cssUrl = (path) => { link.href = path; return `url("${link.href}")`; };
+    const cssUrl = (path) => { link.href = imageSources.get(path) || path; return `url("${link.href}")`; };
     const pct = (v) => `${(v * 100).toFixed(2)}%`;
     const clamp = (v) => Math.max(0, Math.min(1, v));
     const slatCount = (w) => Math.max(12, Math.min(20, Math.round(w / 24)));
@@ -22,15 +18,38 @@
     const scenes = [];
     let openScene = null;
 
-    /* Загрузка. Куски по нажатию; силуэты и контуры лёгкие и нужны сразу. */
     const cache = new Map();
+    const imageSources = new Map();
+    async function fetchImage(path) {
+        for (let attempt = 0; attempt < 3; attempt++) {
+            if (attempt) await new Promise((resolve) => setTimeout(resolve, attempt * 1000));
+            let missing = false;
+            let url = null;
+            try {
+                const response = await fetch(path, { cache: attempt ? "reload" : "default" });
+                if (!response.ok) {
+                    missing = response.status === 404;
+                    throw new Error(`HTTP ${response.status}: ${path}`);
+                }
+                url = URL.createObjectURL(await response.blob());
+                const img = new Image();
+                img.src = url;
+                await img.decode();
+                imageSources.set(path, url);
+                return img;
+            } catch (error) {
+                if (url) URL.revokeObjectURL(url);
+                if (missing || attempt === 2) throw error;
+            }
+        }
+    }
     function load(path) {
         if (!cache.has(path)) {
-            const img = new Image();
-            img.src = path;
-            const ready = img.decode().then(() => img);
-            ready.catch(() => cache.delete(path));
+            const ready = fetchImage(path);
             cache.set(path, ready);
+            ready.catch(() => {
+                if (cache.get(path) === ready) cache.delete(path);
+            });
         }
         return cache.get(path);
     }
@@ -41,18 +60,18 @@
             return img;
         });
     }
-    const assets = (t, code) => Promise.all([load(file(t, "piece", code)), shape(t, code), load(file(t, "line", code))]);
+    const assetLoads = (t, code) => [load(file(t, "piece", code)), shape(t, code), load(file(t, "line", code))];
     async function layerOf(t, code) {
+        const img = await load(file(t, "piece", code));
         const layer = new Image();
         layer.className = "swap-piece";
         layer.alt = "";
         layer.decoding = "sync";
-        layer.src = file(t, "piece", code);
+        layer.src = img.src;
         await layer.decode();
         return layer;
     }
 
-    /* Силуэт в уменьшенном виде: попадание по вещи. */
     const maps = new Map();
     function buildMap(path, img) {
         const w = 160;
@@ -67,7 +86,7 @@
             const alpha = new Uint8Array(w * h);
             for (let i = 0; i < alpha.length; i++) alpha[i] = data[i * 4 + 3];
             maps.set(path, { w, h, alpha });
-        } catch { /* без карты попаданием служит вся зона */ }
+        } catch {  }
     }
     const topCode = (t) => (t.runs.length ? t.runs[t.runs.length - 1].code : t.shownCode);
     function onThing(t, u, v) {
@@ -76,7 +95,6 @@
         if (!map) return true;
         return map.alpha[Math.floor(v * map.h) * map.w + Math.floor(u * map.w)] > 127;
     }
-    // Ближняя вещь под точкой; x, y — доли картинки.
     function thingAt(sc, x, y) {
         for (let i = sc.tracks.length - 1; i >= 0; i--) {
             const t = sc.tracks[i];
@@ -90,7 +108,6 @@
         return [(event.clientX - r.left) / r.width, (event.clientY - r.top) / r.height];
     }
 
-    /* Слои одной смены. Всё, что появилось на её время, записано в run и снимается вместе с ней. */
     function node(run, cls, parent) {
         const el = document.createElement("div");
         el.className = cls;
@@ -107,7 +124,6 @@
         for (const key in vars) el.style.setProperty(key, vars[key]);
     }
 
-    // Рейки поворачиваются волной от места нажатия: старая вещь уходит, на обороте новая, ребро ловит свет.
     function slats(run, how) {
         const t = run.track;
         const { width: w, height: h } = t.zone.getBoundingClientRect();
@@ -156,7 +172,6 @@
         }
     }
 
-    /* Смена на одном слое. Новый кусок ложится поверх, нижние снимаются только когда верхний встал полностью. */
     function start(t, code, layer, how) {
         while (t.runs.length >= 3) {
             const old = t.runs.shift();
@@ -172,7 +187,6 @@
         stopIdle();
         if (calm.matches) anim(run, layer, { opacity: [0, 1] }, { duration: 200, easing: "ease" });
         else slats(run, how);
-        // Слои эффекта идут выше куска и ниже контура.
         run.nodes.forEach((n) => { if (n.parentNode === t.zone) t.zone.insertBefore(n, t.outline); });
         Promise.allSettled(run.anims.map((a) => a.finished)).then(() => land(run));
     }
@@ -190,7 +204,7 @@
         const at = t.runs.indexOf(run);
         if (at < 0) return;
         strip(run, false);
-        if (at < t.runs.length - 1) return;   // выше идёт другая смена, этот кусок пока подложка
+        if (at < t.runs.length - 1) return;
         t.runs.slice(0, at).forEach((r) => strip(r, true));
         if (t.shown) t.shown.remove();
         t.shown = run.layer;
@@ -201,10 +215,10 @@
         armIdle();
     }
 
-    /* Группа пересекающихся вещей картинки: выбрано не по умолчанию хоть что-то — видны куски всех её слоёв. */
     const isDefault = (slot, code) => slots[slot].options[0].code === code;
     function baseSrc(sc) {
-        const src = sc.img.hasAttribute("data-swapped") || root.dataset.mode === "clean" ? sc.img.dataset.clean : sc.img.dataset.marked;
+        const path = sc.img.hasAttribute("data-swapped") || root.dataset.mode === "clean" ? sc.img.dataset.clean : sc.img.dataset.marked;
+        const src = imageSources.get(path) || path;
         if (sc.img.getAttribute("src") !== src) sc.img.setAttribute("src", src);
     }
     function activate(sc, group, tracks, layers) {
@@ -215,7 +229,6 @@
             t.shownCode = topCode(t);
             t.zone.insertBefore(layers[i], t.zone.firstChild);
         });
-        // Подписи с картинки ушли бы вместе со старой вещью, поэтому под кусками всегда картинка без подписей.
         sc.img.setAttribute("data-swapped", "");
         baseSrc(sc);
     }
@@ -232,19 +245,66 @@
         baseSrc(sc);
     }
 
+    function variantLoads(sc, slot, code) {
+        const group = sc.groupOf[slot];
+        const loads = [load(sc.img.dataset.clean)];
+        sc.bySlot[slot].forEach((t) => loads.push(...assetLoads(t, code), ...assetLoads(t, topCode(t))));
+        if (!group.active) {
+            group.slots.filter((s) => s !== slot).flatMap((s) => sc.bySlot[s])
+                .forEach((t) => loads.push(...assetLoads(t, topCode(t))));
+        }
+        return loads;
+    }
+
+    const pendingSlots = new Set();
+    const preloadQueue = [];
+    const preloadKeys = new Set();
+    let preloading = false;
+    function queuePreload(sc, slot, code) {
+        const key = JSON.stringify([sc.view, slot, code]);
+        if (preloadKeys.has(key)) return;
+        preloadKeys.add(key);
+        preloadQueue.push({ sc, slot, code, key });
+        runPreloads();
+    }
+    async function runPreloads() {
+        if (preloading || pendingSlots.size) return;
+        preloading = true;
+        try {
+            while (preloadQueue.length && !pendingSlots.size) {
+                const { sc, slot, code, key } = preloadQueue.shift();
+                try {
+                    if (sc.near && (code === wanted[slot] || code === next(slot))) {
+                        await Promise.allSettled(variantLoads(sc, slot, code));
+                    }
+                } catch {  }
+                finally {
+                    preloadKeys.delete(key);
+                }
+            }
+        } finally {
+            preloading = false;
+        }
+    }
+    function preload(sc) {
+        if (!sc.near) return;
+        for (const slot of Object.keys(sc.bySlot)) {
+            queuePreload(sc, slot, wanted[slot]);
+            queuePreload(sc, slot, next(slot));
+        }
+    }
+
     async function change(sc, slot, code, how) {
         const group = sc.groupOf[slot];
         const own = sc.bySlot[slot];
         const others = group.slots.filter((s) => s !== slot).flatMap((s) => sc.bySlot[s]);
-        const loads = [load(sc.img.dataset.clean)];
-        own.forEach((t) => loads.push(assets(t, code), assets(t, topCode(t))));
-        if (!group.active) others.forEach((t) => loads.push(assets(t, topCode(t))));
-        await Promise.all(loads);
+        await Promise.all(variantLoads(sc, slot, code));
         const layers = await Promise.all(own.map((t) => layerOf(t, code)));
         const under = group.active ? [] : await Promise.all(others.map((t) => layerOf(t, topCode(t))));
         if (wanted[slot] !== code) return;
         if (!group.active) activate(sc, group, others, under);
         own.forEach((t, i) => { if (code !== topCode(t)) start(t, code, layers[i], how); });
+        preload(sc);
     }
 
     function showWait(sc, text) {
@@ -253,7 +313,9 @@
         sc.wait.hidden = !text;
     }
     async function pick(slot, code, how, from) {
-        if (code === wanted[slot]) return;
+        if (from.loading || pendingSlots.has(slot) || code === wanted[slot]) return;
+        from.loading = true;
+        pendingSlots.add(slot);
         wanted[slot] = code;
         paint(slot);
         for (const sc of scenes) {
@@ -263,24 +325,29 @@
         from.waitToken = token;
         clearTimeout(from.waitTimer);
         showWait(from, "");
-        from.waitTimer = setTimeout(() => showWait(from, "Загружаю"), 150);
+        from.waitTimer = setTimeout(() => showWait(from, "Завантажую"), 150);
         try {
-            await change(from, slot, code, how);
-        } catch {
-            if (wanted[slot] !== code) return;
+            try {
+                await change(from, slot, code, how);
+            } catch {
+                if (wanted[slot] !== code) return;
+                clearTimeout(from.waitTimer);
+                wanted[slot] = topCode(from.bySlot[slot][0]);
+                paint(slot);
+                showWait(from, "Не завантажилося. Натисніть ще раз.");
+                from.waitClear = setTimeout(() => showWait(from, ""), 4000);
+                return;
+            }
+            if (from.waitToken !== token) return;
             clearTimeout(from.waitTimer);
-            wanted[slot] = topCode(from.bySlot[slot][0]);
-            paint(slot);
-            showWait(from, "Не загрузилось. Нажмите ещё раз.");
-            from.waitClear = setTimeout(() => showWait(from, ""), 4000);
-            return;
+            showWait(from, "");
+        } finally {
+            from.loading = false;
+            pendingSlots.delete(slot);
+            runPreloads();
         }
-        if (from.waitToken !== token) return;
-        clearTimeout(from.waitTimer);
-        showWait(from, "");
     }
 
-    /* Что выбрано: барабаны и счёт на всех табличках слота, контуры, список. */
     const live = document.createElement("div");
     live.className = "swap-live";
     live.setAttribute("aria-live", "polite");
@@ -302,7 +369,7 @@
         }
         const o = options[at];
         clearTimeout(liveTimer);
-        liveTimer = setTimeout(() => { live.textContent = `На картинке ${o.code}, ${o.name}, ${o.size}`; }, 300);
+        liveTimer = setTimeout(() => { live.textContent = `На зображенні ${o.code}, ${o.name}, ${o.size}`; }, 300);
     }
     function next(slot) {
         const options = slots[slot].options;
@@ -310,7 +377,6 @@
         return options[(at + 1) % options.length].code;
     }
 
-    /* Список вариантов под картинкой: таблички переворачиваются на месте, как рейки. */
     function renderPanel(sc, slot) {
         sc.panelSlot = slot;
         sc.title.textContent = slots[slot].pick;
@@ -368,7 +434,6 @@
         sc.panel.animate({ opacity: [1, 0] }, { duration: 170, easing: "ease-out", fill: "forwards" }).finished.then(done).catch(() => {});
     }
 
-    /* Покой: раз в несколько секунд вещь на картинке перед глазами показывает, что её можно менять. */
     let idleTimer = 0;
     let idleRun = null;
     function stopIdle() {
@@ -406,21 +471,23 @@
         });
     }
 
-    /* Нажатия: каждое ставит следующий вариант и открывает список. */
     function hot(sc, slot) {
         sc.scene.toggleAttribute("data-hot", Boolean(slot));
         sc.tracks.forEach((t) => t.zone.toggleAttribute("data-hot", t.slot === slot));
     }
     function intent(slot) {
+        if (pendingSlots.has(slot)) return;
         const code = next(slot);
-        for (const sc of scenes) (sc.bySlot[slot] || []).forEach((t) => assets(t, code).catch(() => {}));
+        for (const sc of scenes) {
+            if (sc.near && sc.bySlot[slot]) queuePreload(sc, slot, code);
+        }
     }
     function press(sc, slot, x) {
+        if (sc.loading || pendingSlots.has(slot)) return;
         openPanel(sc, slot);
         pick(slot, next(slot), { x }, sc);
     }
 
-    // Таблички не выходят за края картинки, сколько бы ни было ширины.
     function fitPlates(sc) {
         const s = sc.scene.getBoundingClientRect();
         for (const slot in sc.plates) {
@@ -436,7 +503,6 @@
         }
     }
 
-    /* Сборка одной картинки. */
     function el(tag, cls) {
         const e = document.createElement(tag);
         e.className = cls;
@@ -489,7 +555,6 @@
             button.innerHTML = `<span class="swap-plate-lab">${meta.next}</span><span class="swap-plate-row"><span class="swap-drum-win" aria-hidden="true"><span class="swap-drum"></span></span><span class="swap-ticks" aria-hidden="true"></span></span>`;
             row.append(button);
             const n = meta.options.length;
-            // Грани барабана по кругу: угол 360/N, радиус — чтобы грань высотой в строку касалась соседних.
             const rowHeight = button.querySelector(".swap-drum-win").offsetHeight || 18;
             const r = n > 2 ? rowHeight / 2 / Math.tan(Math.PI / n) : 0;
             const drum = button.querySelector(".swap-drum");
@@ -510,13 +575,13 @@
         sc.panel.setAttribute("role", "group");
         sc.panel.hidden = true;
         sc.panel.innerHTML = `<div class="swap-panel-head"><span class="swap-panel-title"></span>
-            <button class="swap-close" type="button" aria-label="Закрыть выбор"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"></path></svg></button></div>
+            <button class="swap-close" type="button" aria-label="Закрити вибір"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"></path></svg></button></div>
             <div class="swap-opts"></div>`;
         stage.after(sc.panel);
         sc.head = sc.panel.querySelector(".swap-panel-head");
         sc.title = sc.panel.querySelector(".swap-panel-title");
         sc.opts = sc.panel.querySelector(".swap-opts");
-        sc.panel.setAttribute("aria-label", "Выбор варианта");
+        sc.panel.setAttribute("aria-label", "Вибір варіанта");
         sc.panel.querySelector(".swap-close").addEventListener("click", () => closePanel(sc, true));
         sc.opts.addEventListener("click", (event) => {
             const b = event.target.closest(".swap-opt");
@@ -569,10 +634,19 @@
         }, { threshold: [0, .25, .5, .75, 1] });
         scenes.forEach((sc) => seen.observe(sc.scene));
 
+        const nearby = new IntersectionObserver((entries) => {
+            for (const e of entries) {
+                const sc = scenes.find((s) => s.scene === e.target);
+                if (!sc) continue;
+                sc.near = e.isIntersecting;
+                if (sc.near) preload(sc);
+            }
+        }, { rootMargin: "300px" });
+        scenes.forEach((sc) => nearby.observe(sc.scene));
+
         addEventListener("keydown", (event) => {
             if (event.key === "Escape" && openScene) closePanel(openScene, true);
         });
-        // Нажатие мимо: по отпусканию и без сдвига, иначе список закрывался бы при прокрутке.
         let down = null;
         addEventListener("pointerdown", (event) => { down = { x: event.clientX, y: event.clientY, el: event.target }; }, true);
         addEventListener("pointercancel", () => { down = null; }, true);
